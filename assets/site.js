@@ -44,7 +44,7 @@ function closeModal() {
   document.getElementById('loginModal').classList.remove('open');
   document.body.style.overflow = '';
 }
-var WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbxqExA94KdQwRJBnT20o1j9mbK7FeC2hDL_E3tSj-GvfCqC1ob65leTB8K6kfGu9ucL7A/exec';
+var WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbwQedyRMu-3L6hMMCZF2pfdlQxqGkHwvk7kiREP1zBTs5Xwxp_q6xO0Q8vMIvNZebeY/exec';
 function submitWaitlist(e) {
   e.preventDefault();
   var name = document.getElementById('wl-name').value.trim();
