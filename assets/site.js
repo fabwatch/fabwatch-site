@@ -264,8 +264,8 @@ function renderStats() {
   var op = FABS.filter(function(f){return f.status==='operating';}).length;
   var con = FABS.filter(function(f){return f.status==='construction';}).length;
   var ramp = FABS.filter(function(f){return f.status==='ramping';}).length;
-  var alerts = FABS.filter(function(f){return f.nlChange<-10||f.nlChange>30;}).length;
-  var critical = FABS.filter(function(f){return f.nlChange<-15;}).length;
+  var nAlert = FABS.filter(function(f){return alertLevel(f)==='alert';}).length;
+  var nWatch = FABS.filter(function(f){return alertLevel(f)==='watch';}).length;
   document.getElementById('demo-stats-row').innerHTML =
     '<div class="demo-stat-card">' +
       '<div class="demo-stat-label"><span class="en">Active Fabs</span><span class="ko">가동 중</span><span class="ja">稼働中</span></div>' +
@@ -278,9 +278,9 @@ function renderStats() {
       '<div class="demo-stat-delta" style="color:var(--accent-warm);"><span class="en">' + con + ' new fabs</span><span class="ko">' + con + '곳 신규</span><span class="ja">' + con + 'か所新規</span></div>' +
     '</div>' +
     '<div class="demo-stat-card">' +
-      '<div class="demo-stat-label"><span class="en">Alerts (7d)</span><span class="ko">알림 (7일)</span><span class="ja">アラート（7日）</span></div>' +
-      '<div class="demo-stat-val" style="color:var(--accent-warm);">' + alerts + '</div>' +
-      '<div class="demo-stat-delta" style="color:var(--accent-red);"><span class="en">' + critical + ' critical</span><span class="ko">' + critical + '건 주의</span><span class="ja">' + critical + '件 要注意</span></div>' +
+      '<div class="demo-stat-label"><span class="en">Alerts this month</span><span class="ko">이번 달 알림</span><span class="ja">今月のアラート</span></div>' +
+      '<div class="demo-stat-val" style="color:var(--accent-warm);">' + (nAlert + nWatch) + '</div>' +
+      '<div class="demo-stat-delta" style="color:var(--accent-red);"><span class="en">' + nAlert + ' alert · ' + nWatch + ' watch</span><span class="ko">경보 ' + nAlert + ' · 주의 ' + nWatch + '</span><span class="ja">警報 ' + nAlert + ' · 注意 ' + nWatch + '</span></div>' +
     '</div>';
 }
 
@@ -426,40 +426,73 @@ function renderSignals(idx) {
     '</div>';
 }
 
+// 2026-11-30: 알림을 주의·경보 2단계로 정리 (1단계 — 야간조명 전월 대비 기준, 다중 센서 이상치 지수는 준비 중)
+// 경보: 전월 대비 -15% 이하, 또는 2개월 연속 -10% 이하 / 주의: 전월 대비 -10% 이하
+// 건설 중인 팹은 하락 판정에서 빼고 건설 진척으로만 본다
+function momSeries(fab) {
+  var nl = fab.nl || [], out = [];
+  for (var i = 1; i < nl.length; i++) out.push(nl[i-1] ? (nl[i] - nl[i-1]) / Math.abs(nl[i-1]) * 100 : 0);
+  return out;
+}
+function alertLevel(fab) {
+  if (fab.status === 'construction') return null;
+  var m = momSeries(fab), last = m.length ? m[m.length-1] : fab.nlChange, prev = m.length > 1 ? m[m.length-2] : 0;
+  if (last <= -15 || (last <= -10 && prev <= -10)) return 'alert';
+  if (last <= -10) return 'watch';
+  return null;
+}
+
 function renderAlerts() {
   var el = document.getElementById('demo-alerts');
   if (!el) return;
   var alerts = [];
   FABS.forEach(function(fab) {
-    if (fab.status === 'ramping' && fab.nlChange > 30) {
-      alerts.push({fab:fab, type:'milestone', icon:'📊', color:'#38BDF8', bgColor:'rgba(56,189,248,0.08)', borderColor:'rgba(56,189,248,0.2)',
-        en:'Ramp-up +' + fab.nlChange + '%', ko:'램프업 +' + fab.nlChange + '%',
-        detailEn:'Strong ramp-up signal', detailKo:'강한 램프업 신호', ja:'ランプアップ +' + fab.nlChange + '%', detailJa:'強いランプアップのシグナル'});
-    } else if (fab.nlChange < -15) {
-      alerts.push({fab:fab, type:'critical', icon:'⚠', color:'#EF4444', bgColor:'rgba(239,68,68,0.08)', borderColor:'rgba(239,68,68,0.2)',
-        en:'Nightlight drop ' + fab.nlChange + '%', ko:'야간조명 ' + fab.nlChange + '% 하락',
-        detailEn:'Possible utilization cut', detailKo:'가동률 하락 가능성', ja:'夜間光 ' + fab.nlChange + '% 低下', detailJa:'稼働率低下の可能性'});
+    var lv = alertLevel(fab);
+    if (lv === 'alert') {
+      alerts.push({fab:fab, rank:0, icon:'⚠', color:'#EF4444', bgColor:'rgba(239,68,68,0.08)', borderColor:'rgba(239,68,68,0.2)',
+        tagEn:'ALERT', tagKo:'경보', tagJa:'警報',
+        en:'Nightlight ' + fab.nlChange + '% MoM', ko:'야간조명 전월 대비 ' + fab.nlChange + '%', ja:'夜間光 前月比 ' + fab.nlChange + '%',
+        detailEn:'Sharp or sustained drop — check other sensors', detailKo:'급락 또는 연속 하락 — 다른 센서 확인 필요', detailJa:'急落または連続低下 — 他センサーの確認が必要'});
+    } else if (lv === 'watch') {
+      alerts.push({fab:fab, rank:1, icon:'◐', color:'#FBBF24', bgColor:'rgba(245,158,11,0.08)', borderColor:'rgba(245,158,11,0.2)',
+        tagEn:'WATCH', tagKo:'주의', tagJa:'注意',
+        en:'Nightlight ' + fab.nlChange + '% MoM', ko:'야간조명 전월 대비 ' + fab.nlChange + '%', ja:'夜間光 前月比 ' + fab.nlChange + '%',
+        detailEn:'May be one-off — watching next month', detailKo:'일회성일 수 있음 — 다음 달 관찰', detailJa:'一時的な可能性 — 翌月を観察'});
+    } else if (fab.status === 'ramping' && fab.nlChange > 30) {
+      alerts.push({fab:fab, rank:2, icon:'📊', color:'#38BDF8', bgColor:'rgba(56,189,248,0.08)', borderColor:'rgba(56,189,248,0.2)',
+        tagEn:'INFO', tagKo:'정보', tagJa:'情報',
+        en:'Ramp-up +' + fab.nlChange + '%', ko:'램프업 +' + fab.nlChange + '%', ja:'ランプアップ +' + fab.nlChange + '%',
+        detailEn:'Strong ramp-up signal', detailKo:'강한 램프업 신호', detailJa:'強いランプアップのシグナル'});
     } else if (fab.status === 'construction' && fab.nlChange > 25) {
-      alerts.push({fab:fab, type:'progress', icon:'⚡', color:'#FBBF24', bgColor:'rgba(245,158,11,0.08)', borderColor:'rgba(245,158,11,0.2)',
-        en:'Construction +' + fab.nlChange + '%', ko:'건설 진척 +' + fab.nlChange + '%',
-        detailEn:'Ahead of schedule', detailKo:'일정 앞섬', ja:'建設進捗 +' + fab.nlChange + '%', detailJa:'予定より前倒し'});
+      alerts.push({fab:fab, rank:2, icon:'⚡', color:'#38BDF8', bgColor:'rgba(56,189,248,0.08)', borderColor:'rgba(56,189,248,0.2)',
+        tagEn:'INFO', tagKo:'정보', tagJa:'情報',
+        en:'Construction signal +' + fab.nlChange + '%', ko:'건설 신호 +' + fab.nlChange + '%', ja:'建設シグナル +' + fab.nlChange + '%',
+        detailEn:'Tracked by construction progress, not health', detailKo:'건강지수가 아닌 건설 진척으로 추적', detailJa:'健全性ではなく建設進捗で追跡'});
     }
   });
-  var stableFabs = FABS.filter(function(f){return Math.abs(f.nlChange)<3 && f.status==='operating';});
+  var stableFabs = FABS.filter(function(f){return Math.abs(f.nlChange)<3 && f.status==='operating' && !alertLevel(f);});
   if (stableFabs.length > 0) {
     var sf = stableFabs[0];
-    alerts.push({fab:sf, type:'stable', icon:'✓', color:'#4ADE80', bgColor:'rgba(34,197,94,0.08)', borderColor:'rgba(34,197,94,0.2)',
-      en:'Stable at ' + (sf.nl.length > 0 ? sf.nl[sf.nl.length-1] : 0).toFixed(0), ko:(sf.nl.length > 0 ? sf.nl[sf.nl.length-1] : 0).toFixed(0) + ' 안정 가동',
-      detailEn:'No change', detailKo:'변동 없음', ja:(sf.nl.length > 0 ? sf.nl[sf.nl.length-1] : 0).toFixed(0) + 'で安定稼働', detailJa:'変化なし'});
+    alerts.push({fab:sf, rank:3, icon:'✓', color:'#4ADE80', bgColor:'rgba(34,197,94,0.08)', borderColor:'rgba(34,197,94,0.2)',
+      tagEn:'NORMAL', tagKo:'정상', tagJa:'正常',
+      en:'Stable (' + (sf.nlChange > 0 ? '+' : '') + sf.nlChange + '% MoM)', ko:'안정 가동 (전월 대비 ' + (sf.nlChange > 0 ? '+' : '') + sf.nlChange + '%)', ja:'安定稼働（前月比 ' + (sf.nlChange > 0 ? '+' : '') + sf.nlChange + '%）',
+      detailEn:'No change', detailKo:'변동 없음', detailJa:'変化なし'});
   }
+  alerts.sort(function(a, b){ return a.rank - b.rank; });
   // 2026-11-20: 데모 알림은 모의 수치라 실명 대신 익명 예시로 표시
   var CN = {kr:['Korea','한국','韓国'], tw:['Taiwan','대만','台湾'], us:['USA','미국','米国'], cn:['China','중국','中国'], jp:['Japan','일본','日本'], eu:['EU','EU','EU'], sg:['Singapore','싱가포르','シンガポール']};
-  var html = '<div style="display:flex;flex-direction:column;gap:8px;">';
+  var html = '<div style="display:flex;flex-direction:column;gap:8px;">' +
+    '<div style="font-size:11px;color:#94A3B8;line-height:1.6;padding:0 2px 4px;">' +
+      '<span class="en"><b style="color:#F87171;">Alert</b> — nightlight down 15%+ month on month, or 10%+ two months in a row · <b style="color:#FBBF24;">Watch</b> — down 10%+ this month · Fabs under construction are tracked by progress, not drops. <i>Beta: multi-sensor anomaly index in preparation.</i></span>' +
+      '<span class="ko"><b style="color:#F87171;">경보</b> — 야간조명 전월 대비 15% 이상 하락, 또는 2개월 연속 10% 이상 하락 · <b style="color:#FBBF24;">주의</b> — 이번 달 10% 이상 하락 · 건설 중인 팹은 하락이 아닌 진척으로 봅니다. <i>베타: 다중 센서 이상치 지수 준비 중.</i></span>' +
+      '<span class="ja"><b style="color:#F87171;">警報</b> — 夜間光が前月比15%以上低下、または2か月連続で10%以上低下 · <b style="color:#FBBF24;">注意</b> — 今月10%以上低下 · 建設中のファブは低下ではなく進捗で判断します。<i>ベータ版：マルチセンサー異常指数を準備中。</i></span>' +
+    '</div>';
   alerts.slice(0, 5).forEach(function(a, ai) {
     var c = CN[a.fab.country] || ['', '', ''], L = String.fromCharCode(65 + ai);
     var anon = '<span class="en">[Example] Fab ' + L + (c[0] ? ' (' + c[0] + ')' : '') + '</span><span class="ko">[예시] 팹 ' + L + (c[1] ? ' (' + c[1] + ')' : '') + '</span><span class="ja">［例］ファブ' + L + (c[2] ? '（' + c[2] + '）' : '') + '</span>';
+    var tag = '<span style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;padding:1px 6px;border-radius:4px;border:1px solid ' + a.borderColor + ';margin-right:6px;"><span class="en">' + a.tagEn + '</span><span class="ko">' + a.tagKo + '</span><span class="ja">' + a.tagJa + '</span></span>';
     html += '<div style="padding:10px 12px;background:' + a.bgColor + ';border:1px solid ' + a.borderColor + ';border-radius:8px;font-size:13px;">' +
-      '<div style="color:' + a.color + ';font-weight:600;margin-bottom:2px;">' + a.icon + ' ' + anon + ' — <span class="en">' + a.en + '</span><span class="ko">' + a.ko + '</span><span class="ja">' + a.ja + '</span></div>' +
+      '<div style="color:' + a.color + ';font-weight:600;margin-bottom:2px;">' + tag + a.icon + ' ' + anon + ' — <span class="en">' + a.en + '</span><span class="ko">' + a.ko + '</span><span class="ja">' + a.ja + '</span></div>' +
       '<div style="color:#94A3B8;font-size:11px;">2026-11 · <span class="en">' + a.detailEn + '</span><span class="ko">' + a.detailKo + '</span><span class="ja">' + a.detailJa + '</span></div>' +
     '</div>';
   });

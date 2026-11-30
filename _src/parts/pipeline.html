@@ -8,8 +8,8 @@
       <span class="ko">원시 픽셀에서 실행 가능한 인텔리전스로</span><span class="ja">生のピクセルから実用的なインテリジェンスへ</span>
     </h2>
     <p class="section-desc">
-      <span class="en">Six satellite sources are ingested, calibrated, and fused into a single composite score — fully automated, updated weekly.</span>
-      <span class="ko">6개 위성 소스를 수집·보정·융합하여 단일 복합 점수로 변환합니다. 완전 자동화, 매주 업데이트.</span><span class="ja">6つの衛星ソースを収集・補正・融合し、単一の複合スコアに変換します。完全自動化、毎週更新。</span>
+      <span class="en">Six satellite sources are ingested, corrected for weather, and weighted by how reliably each sensor measures in that climate. The result is two signals per fab: a health index (how active the fab is) and an anomaly index (how far this month departs from its usual pattern).</span>
+      <span class="ko">6개 위성 소스를 수집해 날씨 영향을 보정하고, 그 지역 기후에서 얼마나 안정적으로 측정되는지에 따라 센서마다 비중을 달리 줍니다. 그 결과 팹마다 두 가지 신호가 나옵니다: 지금 얼마나 가동 중인지를 보는 건강지수, 이번 달이 평소 패턴에서 얼마나 벗어났는지를 보는 이상치 지수.</span><span class="ja">6つの衛星ソースを収集して天候の影響を補正し、その地域の気候でどれだけ安定して観測できるかに応じてセンサーごとに重みを変えます。その結果、ファブごとに2つのシグナルが得られます：現在どれだけ稼働しているかを示す健全性指数と、今月がいつものパターンからどれだけ外れているかを示す異常指数です。</span>
     </p>
     <div class="pipe-flow">
       <div class="pipe-stage">
@@ -24,7 +24,7 @@
           <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="20" cy="17" r="2"/></svg>
         </div>
         <div class="pipe-name"><span class="en">Calibrate</span><span class="ko">보정</span><span class="ja">補正</span></div>
-        <div class="pipe-detail"><span class="en">Atmospheric<br>correction</span><span class="ko">대기 보정<br>정규화</span><span class="ja">大気補正<br>正規化</span></div>
+        <div class="pipe-detail"><span class="en">Atmosphere &amp;<br>weather correction</span><span class="ko">대기·날씨<br>보정</span><span class="ja">大気・天候<br>補正</span></div>
       </div>
       <div class="pipe-stage">
         <div class="pipe-icon">
@@ -37,15 +37,15 @@
         <div class="pipe-icon">
           <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
-        <div class="pipe-name"><span class="en">Score</span><span class="ko">스코어링</span><span class="ja">スコアリング</span></div>
-        <div class="pipe-detail"><span class="en">Composite<br>fab score</span><span class="ko">복합 팹<br>점수 산출</span><span class="ja">ファブ複合<br>スコア算出</span></div>
+        <div class="pipe-name"><span class="en">Health index</span><span class="ko">건강지수</span><span class="ja">健全性指数</span></div>
+        <div class="pipe-detail"><span class="en">Climate-aware<br>sensor weighting</span><span class="ko">기후별<br>센서 가중</span><span class="ja">気候別<br>センサー重み付け</span></div>
       </div>
       <div class="pipe-stage">
         <div class="pipe-icon" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.2);">
           <svg viewBox="0 0 24 24" style="stroke:var(--accent-warm);"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
         </div>
-        <div class="pipe-name"><span class="en">Alert</span><span class="ko">알림</span><span class="ja">アラート</span></div>
-        <div class="pipe-detail"><span class="en">Dashboard<br>& email</span><span class="ko">대시보드<br>& 이메일</span><span class="ja">ダッシュボード<br>＆メール</span></div>
+        <div class="pipe-name"><span class="en">Anomaly alert</span><span class="ko">이상치 알림</span><span class="ja">異常アラート</span></div>
+        <div class="pipe-detail"><span class="en">Watch / Alert<br>two levels</span><span class="ko">주의·경보<br>2단계</span><span class="ja">注意・警報<br>の2段階</span></div>
       </div>
     </div>
   </div>

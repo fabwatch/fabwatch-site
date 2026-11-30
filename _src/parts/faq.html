@@ -24,8 +24,28 @@
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq-a"><div class="faq-a-inner">
-          <span class="en">VIIRS nightlight data updates daily. Sentinel-1 SAR revisits every 6-12 days. Sentinel-2 optical every 5 days (weather permitting). We aggregate these into a composite score updated at least twice weekly for each fab.</span>
-          <span class="ko">VIIRS 야간조명은 매일, Sentinel-1 SAR은 6~12일, Sentinel-2 광학은 5일 주기로 갱신됩니다. 이를 종합하여 각 팹별 복합 점수를 주 2회 이상 업데이트합니다.</span><span class="ja">VIIRS夜間光は毎日、Sentinel-1 SARは6〜12日、Sentinel-2光学は5日周期（天候による）で更新されます。これらを統合し、各ファブの複合スコアを週2回以上更新します。</span>
+          <span class="en">VIIRS nightlight data updates daily. Sentinel-1 SAR revisits every 6-12 days. Sentinel-2 optical every 5 days (weather permitting). We aggregate these into each fab's health index and anomaly index, updated at least twice weekly.</span>
+          <span class="ko">VIIRS 야간조명은 매일, Sentinel-1 SAR은 6~12일, Sentinel-2 광학은 5일 주기로 갱신됩니다. 이를 종합하여 각 팹의 건강지수와 이상치 지수를 주 2회 이상 업데이트합니다.</span><span class="ja">VIIRS夜間光は毎日、Sentinel-1 SARは6〜12日、Sentinel-2光学は5日周期（天候による）で更新されます。これらを統合し、各ファブの健全性指数と異常指数を週2回以上更新します。</span>
+        </div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span><span class="en">What is the difference between the health index and the anomaly index?</span><span class="ko">건강지수와 이상치 지수는 무엇이 다른가요?</span><span class="ja">健全性指数と異常指数は何が違いますか？</span></span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">
+          <span class="en">The health index shows the level: how active a fab looks right now, combining all sensors with more weight on the ones that measure reliably in that climate. The anomaly index shows change: how far this month's mix of signals departs from that fab's own usual pattern. Read together, they separate a steady fab, a healthy fab that suddenly shifts, a fab that has been weak for a long time, and a fab that is recovering or declining. Fabs under construction are tracked by construction progress instead of a health score, so a building site is never ranked as an underperforming fab.</span>
+          <span class="ko">건강지수는 '수준'입니다. 지금 팹이 얼마나 가동 중인 것으로 보이는지를, 그 지역 기후에서 안정적으로 측정되는 센서에 더 큰 비중을 두고 종합한 값입니다. 이상치 지수는 '변화'입니다. 이번 달 신호 조합이 그 팹의 평소 패턴에서 얼마나 벗어났는지를 봅니다. 두 지수를 함께 보면 안정적으로 가동 중인 팹, 잘 돌다가 갑자기 달라진 팹, 오래 부진한 팹, 회복 또는 하락 중인 팹을 구분할 수 있습니다. 건설 중인 팹은 건강지수 대신 건설 진척으로 추적하므로, 공사 현장이 '부진한 팹'으로 잘못 분류되지 않습니다.</span><span class="ja">健全性指数は「水準」です。ファブが現在どれだけ稼働しているように見えるかを、その地域の気候で安定して観測できるセンサーに大きな重みを置いて統合した値です。異常指数は「変化」です。今月のシグナルの組み合わせが、そのファブのいつものパターンからどれだけ外れているかを示します。2つを合わせて見ることで、安定稼働中のファブ、順調だったのに急に変化したファブ、長く低調なファブ、回復中または低下中のファブを見分けられます。建設中のファブは健全性指数ではなく建設進捗で追跡するため、工事現場が「低調なファブ」と誤って分類されることはありません。</span>
+        </div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span><span class="en">Are these indices a fab's actual utilization rate?</span><span class="ko">이 지수가 팹의 실제 가동률인가요?</span><span class="ja">これらの指数はファブの実際の稼働率ですか？</span></span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">
+          <span class="en">No. Both are estimates built from public satellite signals — light, heat, emissions, radar and land cover around the site. They indicate direction and change, not a company's reported utilization, and they do not replace company disclosures, broker research or on-site due diligence. Weather, sensor gaps and nearby non-fab activity can affect a reading, which is why an alert is a prompt to look closer, not a conclusion.</span>
+          <span class="ko">아닙니다. 두 지수 모두 공개 위성 신호(부지 주변의 빛·열·배출·레이더·토지 피복)로 만든 추정 지표입니다. 방향과 변화를 보여 줄 뿐 기업이 발표하는 가동률이 아니며, 기업 공시·증권사 분석·현장 실사를 대신하지 않습니다. 날씨, 위성 관측 공백, 주변의 다른 시설 활동이 값에 영향을 줄 수 있으므로, 알림은 결론이 아니라 '더 자세히 볼 곳'을 알려 주는 신호입니다.</span><span class="ja">いいえ。どちらも公開衛星シグナル（敷地周辺の光・熱・排出・レーダー・土地被覆）から作成した推定指標です。方向と変化を示すものであり、企業が発表する稼働率ではありません。企業の開示・証券会社の分析・現地デューデリジェンスに代わるものでもありません。天候、衛星観測の欠測、周辺の他施設の活動が値に影響することがあるため、アラートは結論ではなく「詳しく確認すべき箇所」を知らせるシグナルです。</span>
         </div></div>
       </div>
       <div class="faq-item reveal">
