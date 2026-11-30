@@ -35,6 +35,7 @@ setLang(getLang());
 
 // Waitlist modal
 function openModal() {
+  track('waitlist_open', {});
   document.getElementById('waitlist-form').style.display = '';
   document.getElementById('waitlist-success').style.display = 'none';
   document.getElementById('loginModal').classList.add('open');
@@ -73,7 +74,12 @@ function submitWaitlist(e) {
     setTimeout(showWaitlistSuccess, 600);
   }
 }
+/* GA4 이벤트 (태그가 없거나 막혀도 사이트 동작에는 영향 없음) */
+function track(name, params) {
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+}
 function showWaitlistSuccess() {
+  track('generate_lead', { form: 'waitlist', role: (document.getElementById('wl-role') || {}).value || '' });
   document.getElementById('waitlist-form').style.display = 'none';
   document.getElementById('waitlist-success').style.display = '';
 }
@@ -144,16 +150,16 @@ function handleNewsletter() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type: 'newsletter', email: email })
     }).then(function() {
-      document.getElementById('nl-success').classList.add('show');
+      track('newsletter_signup', {}); document.getElementById('nl-success').classList.add('show');
       document.getElementById('nl-email').value = '';
       btn.disabled = false; btn.style.opacity = '';
     }).catch(function() {
-      document.getElementById('nl-success').classList.add('show');
+      track('newsletter_signup', {}); document.getElementById('nl-success').classList.add('show');
       document.getElementById('nl-email').value = '';
       btn.disabled = false; btn.style.opacity = '';
     });
   } else {
-    document.getElementById('nl-success').classList.add('show');
+    track('newsletter_signup', {}); document.getElementById('nl-success').classList.add('show');
     document.getElementById('nl-email').value = '';
     btn.disabled = false; btn.style.opacity = '';
   }
