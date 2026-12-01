@@ -483,9 +483,9 @@ function renderAlerts() {
   var CN = {kr:['Korea','한국','韓国'], tw:['Taiwan','대만','台湾'], us:['USA','미국','米国'], cn:['China','중국','中国'], jp:['Japan','일본','日本'], eu:['EU','EU','EU'], sg:['Singapore','싱가포르','シンガポール']};
   var html = '<div style="display:flex;flex-direction:column;gap:8px;">' +
     '<div style="font-size:11px;color:#94A3B8;line-height:1.6;padding:0 2px 4px;">' +
-      '<span class="en"><b style="color:#F87171;">Alert</b> — nightlight down 15%+ month on month, or 10%+ two months in a row · <b style="color:#FBBF24;">Watch</b> — down 10%+ this month · Fabs under construction are tracked by progress, not drops. <i>Beta: multi-sensor anomaly index in preparation.</i></span>' +
-      '<span class="ko"><b style="color:#F87171;">경보</b> — 야간조명 전월 대비 15% 이상 하락, 또는 2개월 연속 10% 이상 하락 · <b style="color:#FBBF24;">주의</b> — 이번 달 10% 이상 하락 · 건설 중인 팹은 하락이 아닌 진척으로 봅니다. <i>베타: 다중 센서 이상치 지수 준비 중.</i></span>' +
-      '<span class="ja"><b style="color:#F87171;">警報</b> — 夜間光が前月比15%以上低下、または2か月連続で10%以上低下 · <b style="color:#FBBF24;">注意</b> — 今月10%以上低下 · 建設中のファブは低下ではなく進捗で判断します。<i>ベータ版：マルチセンサー異常指数を準備中。</i></span>' +
+      '<span class="en"><b style="color:#F87171;">Alert</b> — nightlight down 15%+ month on month, or 10%+ two months in a row · <b style="color:#FBBF24;">Watch</b> — down 10%+ this month · Fabs under construction are tracked by progress, not drops. <i>Single-sensor rule only. A multi-sensor anomaly index is in development and will be added only after validation against fab-specific events.</i></span>' +
+      '<span class="ko"><b style="color:#F87171;">경보</b> — 야간조명 전월 대비 15% 이상 하락, 또는 2개월 연속 10% 이상 하락 · <b style="color:#FBBF24;">주의</b> — 이번 달 10% 이상 하락 · 건설 중인 팹은 하락이 아닌 진척으로 봅니다. <i>야간조명 한 가지만 보는 고정 기준입니다. 다중 센서 이상치 지수는 개발 중이며, 팹 고유 사건으로 검증한 뒤에 추가합니다.</i></span>' +
+      '<span class="ja"><b style="color:#F87171;">警報</b> — 夜間光が前月比15%以上低下、または2か月連続で10%以上低下 · <b style="color:#FBBF24;">注意</b> — 今月10%以上低下 · 建設中のファブは低下ではなく進捗で判断します。<i>夜間光のみを見る固定基準です。マルチセンサー異常指数は開発中で、ファブ固有の事象で検証した後に追加します。</i></span>' +
     '</div>';
   alerts.slice(0, 5).forEach(function(a, ai) {
     var c = CN[a.fab.country] || ['', '', ''], L = String.fromCharCode(65 + ai);
