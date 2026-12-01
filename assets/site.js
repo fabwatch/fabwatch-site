@@ -450,19 +450,19 @@ function renderAlerts() {
     var lv = alertLevel(fab);
     if (lv === 'alert') {
       alerts.push({fab:fab, rank:0, icon:'⚠', color:'#EF4444', bgColor:'rgba(239,68,68,0.08)', borderColor:'rgba(239,68,68,0.2)',
-        tagEn:'ALERT', tagKo:'경보', tagJa:'警報',
+        tagEn:'BIG CHANGE', tagKo:'큰 변화', tagJa:'大きな変化',
         en:'Nightlight ' + fab.nlChange + '% MoM', ko:'야간조명 전월 대비 ' + fab.nlChange + '%', ja:'夜間光 前月比 ' + fab.nlChange + '%',
-        detailEn:'Sharp or sustained drop — check other sensors', detailKo:'급락 또는 연속 하락 — 다른 센서 확인 필요', detailJa:'急落または連続低下 — 他センサーの確認が必要'});
+        detailEn:'Site lighting fell sharply — check the imagery; not a production signal', detailKo:'부지 조명이 크게 줄었음 — 영상 확인 필요, 생산 신호 아님', detailJa:'敷地の照明が大きく減少 — 画像の確認が必要、生産シグナルではありません'});
     } else if (lv === 'watch') {
       alerts.push({fab:fab, rank:1, icon:'◐', color:'#FBBF24', bgColor:'rgba(245,158,11,0.08)', borderColor:'rgba(245,158,11,0.2)',
-        tagEn:'WATCH', tagKo:'주의', tagJa:'注意',
+        tagEn:'CHANGE', tagKo:'변화', tagJa:'変化',
         en:'Nightlight ' + fab.nlChange + '% MoM', ko:'야간조명 전월 대비 ' + fab.nlChange + '%', ja:'夜間光 前月比 ' + fab.nlChange + '%',
         detailEn:'May be one-off — watching next month', detailKo:'일회성일 수 있음 — 다음 달 관찰', detailJa:'一時的な可能性 — 翌月を観察'});
     } else if (fab.status === 'ramping' && fab.nlChange > 30) {
       alerts.push({fab:fab, rank:2, icon:'📊', color:'#38BDF8', bgColor:'rgba(56,189,248,0.08)', borderColor:'rgba(56,189,248,0.2)',
         tagEn:'INFO', tagKo:'정보', tagJa:'情報',
-        en:'Ramp-up +' + fab.nlChange + '%', ko:'램프업 +' + fab.nlChange + '%', ja:'ランプアップ +' + fab.nlChange + '%',
-        detailEn:'Strong ramp-up signal', detailKo:'강한 램프업 신호', detailJa:'強いランプアップのシグナル'});
+        en:'Site lighting +' + fab.nlChange + '%', ko:'부지 조명 +' + fab.nlChange + '%', ja:'敷地の照明 +' + fab.nlChange + '%',
+        detailEn:'More of a ramping site is lit', detailKo:'램프업 중인 부지의 조명이 늘었음', detailJa:'ランプアップ中の敷地で照明が増加'});
     } else if (fab.status === 'construction' && fab.nlChange > 25) {
       alerts.push({fab:fab, rank:2, icon:'⚡', color:'#38BDF8', bgColor:'rgba(56,189,248,0.08)', borderColor:'rgba(56,189,248,0.2)',
         tagEn:'INFO', tagKo:'정보', tagJa:'情報',
@@ -475,7 +475,7 @@ function renderAlerts() {
     var sf = stableFabs[0];
     alerts.push({fab:sf, rank:3, icon:'✓', color:'#4ADE80', bgColor:'rgba(34,197,94,0.08)', borderColor:'rgba(34,197,94,0.2)',
       tagEn:'NORMAL', tagKo:'정상', tagJa:'正常',
-      en:'Stable (' + (sf.nlChange > 0 ? '+' : '') + sf.nlChange + '% MoM)', ko:'안정 가동 (전월 대비 ' + (sf.nlChange > 0 ? '+' : '') + sf.nlChange + '%)', ja:'安定稼働（前月比 ' + (sf.nlChange > 0 ? '+' : '') + sf.nlChange + '%）',
+      en:'Lighting steady (' + (sf.nlChange > 0 ? '+' : '') + sf.nlChange + '% MoM)', ko:'조명 변화 없음 (전월 대비 ' + (sf.nlChange > 0 ? '+' : '') + sf.nlChange + '%)', ja:'照明に変化なし（前月比 ' + (sf.nlChange > 0 ? '+' : '') + sf.nlChange + '%）',
       detailEn:'No change', detailKo:'변동 없음', detailJa:'変化なし'});
   }
   alerts.sort(function(a, b){ return a.rank - b.rank; });
@@ -483,9 +483,9 @@ function renderAlerts() {
   var CN = {kr:['Korea','한국','韓国'], tw:['Taiwan','대만','台湾'], us:['USA','미국','米国'], cn:['China','중국','中国'], jp:['Japan','일본','日本'], eu:['EU','EU','EU'], sg:['Singapore','싱가포르','シンガポール']};
   var html = '<div style="display:flex;flex-direction:column;gap:8px;">' +
     '<div style="font-size:11px;color:#94A3B8;line-height:1.6;padding:0 2px 4px;">' +
-      '<span class="en"><b style="color:#F87171;">Alert</b> — nightlight down 15%+ month on month, or 10%+ two months in a row · <b style="color:#FBBF24;">Watch</b> — down 10%+ this month · Fabs under construction are tracked by progress, not drops. <i>Single-sensor rule only. A multi-sensor anomaly index is in development and will be added only after validation against fab-specific events.</i></span>' +
-      '<span class="ko"><b style="color:#F87171;">경보</b> — 야간조명 전월 대비 15% 이상 하락, 또는 2개월 연속 10% 이상 하락 · <b style="color:#FBBF24;">주의</b> — 이번 달 10% 이상 하락 · 건설 중인 팹은 하락이 아닌 진척으로 봅니다. <i>야간조명 한 가지만 보는 고정 기준입니다. 다중 센서 이상치 지수는 개발 중이며, 팹 고유 사건으로 검증한 뒤에 추가합니다.</i></span>' +
-      '<span class="ja"><b style="color:#F87171;">警報</b> — 夜間光が前月比15%以上低下、または2か月連続で10%以上低下 · <b style="color:#FBBF24;">注意</b> — 今月10%以上低下 · 建設中のファブは低下ではなく進捗で判断します。<i>夜間光のみを見る固定基準です。マルチセンサー異常指数は開発中で、ファブ固有の事象で検証した後に追加します。</i></span>' +
+      '<span class="en"><b style="color:#F87171;">Big change</b> — site lighting down 15%+ month on month, or 10%+ two months in a row · <b style="color:#FBBF24;">Change</b> — down 10%+ this month · Fabs under construction are tracked by progress. <i>Nightlight shows whether a site is lit and in use, not how much it produces: in our checks against public shutdowns (a six-week fab stoppage, a fab fire), site lighting did not fall. Treat these as prompts to look at the site, not as production or utilization signals.</i></span>' +
+      '<span class="ko"><b style="color:#F87171;">큰 변화</b> — 부지 조명이 전월 대비 15% 이상 감소, 또는 2개월 연속 10% 이상 감소 · <b style="color:#FBBF24;">변화</b> — 이번 달 10% 이상 감소 · 건설 중인 팹은 진척으로 봅니다. <i>야간조명은 부지에 불이 켜져 쓰이고 있는지를 보여 줄 뿐, 생산량을 보여 주지 않습니다. 공개된 정지 사례(6주간 생산 중단, 공장 화재)로 점검했을 때 부지 조명은 줄지 않았습니다. 생산·가동률 신호가 아니라 ‘영상을 확인해 볼 곳’으로 봐 주세요.</i></span>' +
+      '<span class="ja"><b style="color:#F87171;">大きな変化</b> — 敷地の照明が前月比15%以上減少、または2か月連続で10%以上減少 · <b style="color:#FBBF24;">変化</b> — 今月10%以上減少 · 建設中のファブは進捗で判断します。<i>夜間光は敷地に明かりがともり使われているかを示すだけで、生産量は示しません。公開された停止事例（6週間の生産停止、工場火災）で確認したところ、敷地の照明は減りませんでした。生産・稼働率のシグナルではなく「画像を確認すべき箇所」としてご覧ください。</i></span>' +
     '</div>';
   alerts.slice(0, 5).forEach(function(a, ai) {
     var c = CN[a.fab.country] || ['', '', ''], L = String.fromCharCode(65 + ai);
