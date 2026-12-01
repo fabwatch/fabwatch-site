@@ -8,8 +8,7 @@
       <span class="ko">원시 픽셀에서 실행 가능한 인텔리전스로</span><span class="ja">生のピクセルから実用的なインテリジェンスへ</span>
     </h2>
     <p class="section-desc">
-      <span class="en">Six satellite sources are ingested, corrected for weather, and weighted by how reliably each sensor measures in that climate. The result is two signals per fab: a health index (how active the fab is) and an anomaly index (how far this month departs from its usual pattern).</span>
-      <span class="ko">6개 위성 소스를 수집해 날씨 영향을 보정하고, 그 지역 기후에서 얼마나 안정적으로 측정되는지에 따라 센서마다 비중을 달리 줍니다. 그 결과 팹마다 두 가지 신호가 나옵니다: 지금 얼마나 가동 중인지를 보는 건강지수, 이번 달이 평소 패턴에서 얼마나 벗어났는지를 보는 이상치 지수.</span><span class="ja">6つの衛星ソースを収集して天候の影響を補正し、その地域の気候でどれだけ安定して観測できるかに応じてセンサーごとに重みを変えます。その結果、ファブごとに2つのシグナルが得られます：現在どれだけ稼働しているかを示す健全性指数と、今月がいつものパターンからどれだけ外れているかを示す異常指数です。</span>
+      <span class="en">Six satellite sources are ingested, corrected for weather and for the surrounding area, and each fab is compared with its own history. The result is two signals per fab: a site change index (is the ground being cleared or built on?) and an anomaly index (how far this month departs from its usual pattern).</span><span class="ko">6개 위성 소스를 수집해 날씨와 주변 지역의 영향을 보정하고, 각 팹을 다른 팹이 아닌 자기 과거와 비교합니다. 그 결과 팹마다 두 가지 신호가 나옵니다: 부지를 정리하거나 새로 짓고 있는지를 보는 부지 변화 지수, 이번 달이 평소 패턴에서 얼마나 벗어났는지를 보는 이상치 지수.</span><span class="ja">6つの衛星ソースを収集して天候と周辺地域の影響を補正し、各ファブを他のファブではなく自らの過去と比べます。その結果、ファブごとに2つのシグナルが得られます：敷地の造成や新築が進んでいるかを示す敷地変化指数と、今月がいつものパターンからどれだけ外れているかを示す異常指数です。</span>
     </p>
     <div class="pipe-flow">
       <div class="pipe-stage">
@@ -37,8 +36,8 @@
         <div class="pipe-icon">
           <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
-        <div class="pipe-name"><span class="en">Health index</span><span class="ko">건강지수</span><span class="ja">健全性指数</span></div>
-        <div class="pipe-detail"><span class="en">Climate-aware<br>sensor weighting</span><span class="ko">기후별<br>센서 가중</span><span class="ja">気候別<br>センサー重み付け</span></div>
+        <div class="pipe-name"><span class="en">Site change index</span><span class="ko">부지 변화 지수</span><span class="ja">敷地変化指数</span></div>
+        <div class="pipe-detail"><span class="en">Year over year,<br>vs own history</span><span class="ko">전년 대비,<br>자기 과거 기준</span><span class="ja">前年比、<br>自らの過去基準</span></div>
       </div>
       <div class="pipe-stage">
         <div class="pipe-icon" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.2);">

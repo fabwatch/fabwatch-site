@@ -302,18 +302,17 @@
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq-a"><div class="faq-a-inner">
-          <span class="en">VIIRS nightlight data updates daily. Sentinel-1 SAR revisits every 6-12 days. Sentinel-2 optical every 5 days (weather permitting). We aggregate these into each fab's health index and anomaly index, updated at least twice weekly.</span>
-          <span class="ko">VIIRS 야간조명은 매일, Sentinel-1 SAR은 6~12일, Sentinel-2 광학은 5일 주기로 갱신됩니다. 이를 종합하여 각 팹의 건강지수와 이상치 지수를 주 2회 이상 업데이트합니다.</span><span class="ja">VIIRS夜間光は毎日、Sentinel-1 SARは6〜12日、Sentinel-2光学は5日周期（天候による）で更新されます。これらを統合し、各ファブの健全性指数と異常指数を週2回以上更新します。</span>
+          <span class="en">VIIRS nightlight data updates daily. Sentinel-1 SAR revisits every 6-12 days. Sentinel-2 optical every 5 days (weather permitting). We combine them into each fab's site change index and anomaly index, updated monthly.</span>
+          <span class="ko">VIIRS 야간조명은 매일, Sentinel-1 SAR은 6~12일, Sentinel-2 광학은 5일 주기로 갱신됩니다. 이를 종합한 각 팹의 부지 변화 지수와 이상치 지수는 매월 업데이트합니다.</span><span class="ja">VIIRS夜間光は毎日、Sentinel-1 SARは6〜12日、Sentinel-2光学は5日周期（天候による）で更新されます。これらを統合した各ファブの敷地変化指数と異常指数は毎月更新します。</span>
         </div></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" onclick="toggleFaq(this)">
-          <span><span class="en">What is the difference between the health index and the anomaly index?</span><span class="ko">건강지수와 이상치 지수는 무엇이 다른가요?</span><span class="ja">健全性指数と異常指数は何が違いますか？</span></span>
+          <span><span class="en">What does the site change index show, and what can it miss?</span><span class="ko">부지 변화 지수는 무엇을 보여 주고, 무엇을 놓칠 수 있나요?</span><span class="ja">敷地変化指数は何を示し、何を見落とす可能性がありますか？</span></span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq-a"><div class="faq-a-inner">
-          <span class="en">The health index shows the level: how active a fab looks right now, combining all sensors with more weight on the ones that measure reliably in that climate. The anomaly index shows change: how far this month's mix of signals departs from that fab's own usual pattern. Read together, they separate a steady fab, a healthy fab that suddenly shifts, a fab that has been weak for a long time, and a fab that is recovering or declining. Fabs under construction are tracked by construction progress instead of a health score, so a building site is never ranked as an underperforming fab.</span>
-          <span class="ko">건강지수는 '수준'입니다. 지금 팹이 얼마나 가동 중인 것으로 보이는지를, 그 지역 기후에서 안정적으로 측정되는 센서에 더 큰 비중을 두고 종합한 값입니다. 이상치 지수는 '변화'입니다. 이번 달 신호 조합이 그 팹의 평소 패턴에서 얼마나 벗어났는지를 봅니다. 두 지수를 함께 보면 안정적으로 가동 중인 팹, 잘 돌다가 갑자기 달라진 팹, 오래 부진한 팹, 회복 또는 하락 중인 팹을 구분할 수 있습니다. 건설 중인 팹은 건강지수 대신 건설 진척으로 추적하므로, 공사 현장이 '부진한 팹'으로 잘못 분류되지 않습니다.</span><span class="ja">健全性指数は「水準」です。ファブが現在どれだけ稼働しているように見えるかを、その地域の気候で安定して観測できるセンサーに大きな重みを置いて統合した値です。異常指数は「変化」です。今月のシグナルの組み合わせが、そのファブのいつものパターンからどれだけ外れているかを示します。2つを合わせて見ることで、安定稼働中のファブ、順調だったのに急に変化したファブ、長く低調なファブ、回復中または低下中のファブを見分けられます。建設中のファブは健全性指数ではなく建設進捗で追跡するため、工事現場が「低調なファブ」と誤って分類されることはありません。</span>
+          <span class="en">It compares radar backscatter, a built-up index and vegetation inside each fab site with the same 12 months a year earlier, scaled to that fab's own past swings. A high value means the ground is changing: land being cleared, new buildings going up. Every large change we flag is checked by eye against before/after Sentinel-2 images. Limits: it does not tell you who is building or why, and it is not a measure of how busy the fab is. With monthly, 10 m imagery it can lag by months when work starts on already-cleared land or happens indoors. Fab activity (nightlight, NO2, heat) is a separate signal that we are still validating.</span><span class="ko">팹 부지 안의 레이더 반사·건물지수·식생을 1년 전 같은 12개월과 비교하고, 그 팹이 과거에 보인 변동 폭으로 나눠 봅니다. 값이 높으면 땅이 바뀌고 있다는 뜻입니다. 부지를 정리하거나 새 건물이 올라가는 경우입니다. 크게 바뀐 곳은 모두 Sentinel-2 전후 영상으로 눈으로 확인합니다. 한계도 있습니다. 누가 왜 짓는지는 알려 주지 않고, 팹이 얼마나 바쁘게 도는지를 재는 지표도 아닙니다. 월 단위·10m 해상도 영상이라, 이미 정리된 땅에서 공사가 시작되거나 실내 공사가 진행될 때는 몇 달 늦게 잡힐 수 있습니다. 팹 가동(야간조명·NO2·열)은 별도 신호로, 아직 검증 중입니다.</span><span class="ja">ファブ敷地内のレーダー反射・建物指数・植生を1年前の同じ12か月と比べ、そのファブが過去に示した変動幅で割って見ます。値が高いほど土地が変わっていることを意味します。造成が進んでいたり、新しい建物が建ったりしている場合です。大きく変化した拠点は、すべてSentinel-2の前後画像で目視確認します。限界もあります。誰が何のために建てているかは分からず、ファブの稼働状況を測る指標でもありません。月単位・10m解像度の画像のため、すでに造成済みの土地で工事が始まる場合や屋内工事の場合は、数か月遅れて捉えられることがあります。ファブの稼働（夜間光・NO2・熱）は別のシグナルで、現在検証中です。</span>
         </div></div>
       </div>
       <div class="faq-item reveal">
@@ -814,6 +813,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.js?v=3687fd00"></script>
+<script src="/assets/site.js?v=31e5cd2f"></script>
 </body>
 </html>

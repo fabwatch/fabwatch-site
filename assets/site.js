@@ -467,7 +467,7 @@ function renderAlerts() {
       alerts.push({fab:fab, rank:2, icon:'⚡', color:'#38BDF8', bgColor:'rgba(56,189,248,0.08)', borderColor:'rgba(56,189,248,0.2)',
         tagEn:'INFO', tagKo:'정보', tagJa:'情報',
         en:'Construction signal +' + fab.nlChange + '%', ko:'건설 신호 +' + fab.nlChange + '%', ja:'建設シグナル +' + fab.nlChange + '%',
-        detailEn:'Tracked by construction progress, not health', detailKo:'건강지수가 아닌 건설 진척으로 추적', detailJa:'健全性ではなく建設進捗で追跡'});
+        detailEn:'Tracked by site change, not activity drops', detailKo:'가동 하락이 아닌 부지 변화로 추적', detailJa:'稼働低下ではなく敷地の変化で追跡'});
     }
   });
   var stableFabs = FABS.filter(function(f){return Math.abs(f.nlChange)<3 && f.status==='operating' && !alertLevel(f);});

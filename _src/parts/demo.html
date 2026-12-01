@@ -45,6 +45,10 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
               <span class="en">Alerts</span><span class="ko">알림</span><span class="ja">アラート</span>
             </div>
+            <div class="demo-nav-item" onclick="switchDemoTab(this,'sitechange')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>
+              <span class="en">Site Change</span><span class="ko">부지 변화</span><span class="ja">敷地の変化</span>
+            </div>
             <div class="demo-nav-item" onclick="switchDemoTab(this,'datacenters')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>
               <span class="en">Data Centers</span><span class="ko">데이터센터</span><span class="ja">データセンター</span>
@@ -134,6 +138,42 @@
                   <div style="color:#4ADE80;font-weight:600;margin-bottom:2px;">✓ <span class="en">[Example] Fab D (Korea)</span><span class="ko">[예시] 팹 D (한국)</span><span class="ja">［例］ファブD（韓国）</span> — <span class="en">Stable at 94%</span><span class="ko">94% 안정 가동</span><span class="ja">94%で安定稼働</span></div>
                   <div style="color:#94A3B8;font-size:11px;">2026-11-05 · <span class="en">No change</span><span class="ko">변동 없음</span><span class="ja">変化なし</span></div>
                 </div>
+              </div>
+            </div>
+            <!-- VIEW: Site change (2026-12-01 시안 — 확장 지수, 익명) -->
+            <div class="demo-view" id="demo-sitechange">
+              <div class="demo-stats-row">
+                <div class="demo-stat-card">
+                  <div class="demo-stat-label"><span class="en">Sites scanned</span><span class="ko">분석 대상</span><span class="ja">分析対象</span></div>
+                  <div class="demo-stat-val">24</div>
+                  <div class="demo-stat-delta" style="color:var(--fg-muted);"><span class="en">fabs, 12 months to Sep 2026</span><span class="ko">개 팹 · 2026년 9월까지 12개월</span><span class="ja">ファブ · 2026年9月までの12か月</span></div>
+                </div>
+                <div class="demo-stat-card">
+                  <div class="demo-stat-label"><span class="en">Site change</span><span class="ko">부지 변화</span><span class="ja">敷地の変化</span></div>
+                  <div class="demo-stat-val" style="color:#FBBF24;">4</div>
+                  <div class="demo-stat-delta" style="color:#F97316;"><span class="en">1 large-scale</span><span class="ko">대규모 1곳</span><span class="ja">大規模 1か所</span></div>
+                </div>
+                <div class="demo-stat-card">
+                  <div class="demo-stat-label"><span class="en">Checked by eye</span><span class="ko">영상 육안 확인</span><span class="ja">画像で目視確認</span></div>
+                  <div class="demo-stat-val" style="color:var(--accent-green);">4/4</div>
+                  <div class="demo-stat-delta" style="color:var(--fg-muted);"><span class="en">Sentinel-2 before/after</span><span class="ko">Sentinel-2 전후 영상</span><span class="ja">Sentinel-2 前後画像</span></div>
+                </div>
+              </div>
+              <div class="demo-fab-list" style="margin-top:16px;">
+                <div class="demo-fab-header" style="grid-template-columns:1.4fr 2fr .6fr .8fr;">
+                  <span><span class="en">Fab (anonymized)</span><span class="ko">팹 (익명)</span><span class="ja">ファブ（匿名）</span></span><span><span class="en">Site change index</span><span class="ko">부지 변화 지수</span><span class="ja">敷地変化指数</span></span><span><span class="en">Value</span><span class="ko">값</span><span class="ja">値</span></span><span><span class="en">Level</span><span class="ko">단계</span><span class="ja">段階</span></span>
+                </div>
+<div class="demo-fab-row" style="grid-template-columns:1.4fr 2fr .6fr .8fr;align-items:center;"><span><span class="en">Fab A (Taiwan)</span><span class="ko">팹 A (대만)</span><span class="ja">ファブA（台湾）</span></span><span style="display:block;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;"><span style="display:block;height:6px;width:87%;background:#F97316;border-radius:3px;"></span></span><span style="color:#F97316;font-variant-numeric:tabular-nums;">+3.06</span><span style="color:#F97316;font-size:11px;font-weight:700;"><span class="en">STRONG</span><span class="ko">급확장</span><span class="ja">大規模変化</span></span></div>
+<div class="demo-fab-row" style="grid-template-columns:1.4fr 2fr .6fr .8fr;align-items:center;"><span><span class="en">Fab B (Singapore)</span><span class="ko">팹 B (싱가포르)</span><span class="ja">ファブB（シンガポール）</span></span><span style="display:block;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;"><span style="display:block;height:6px;width:57%;background:#FBBF24;border-radius:3px;"></span></span><span style="color:#FBBF24;font-variant-numeric:tabular-nums;">+1.98</span><span style="color:#FBBF24;font-size:11px;font-weight:700;"><span class="en">CHANGE</span><span class="ko">확장</span><span class="ja">変化あり</span></span></div>
+<div class="demo-fab-row" style="grid-template-columns:1.4fr 2fr .6fr .8fr;align-items:center;"><span><span class="en">Fab C (Korea)</span><span class="ko">팹 C (한국)</span><span class="ja">ファブC（韓国）</span></span><span style="display:block;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;"><span style="display:block;height:6px;width:45%;background:#FBBF24;border-radius:3px;"></span></span><span style="color:#FBBF24;font-variant-numeric:tabular-nums;">+1.57</span><span style="color:#FBBF24;font-size:11px;font-weight:700;"><span class="en">CHANGE</span><span class="ko">확장</span><span class="ja">変化あり</span></span></div>
+<div class="demo-fab-row" style="grid-template-columns:1.4fr 2fr .6fr .8fr;align-items:center;"><span><span class="en">Fab D (USA)</span><span class="ko">팹 D (미국)</span><span class="ja">ファブD（米国）</span></span><span style="display:block;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;"><span style="display:block;height:6px;width:41%;background:#FBBF24;border-radius:3px;"></span></span><span style="color:#FBBF24;font-variant-numeric:tabular-nums;">+1.43</span><span style="color:#FBBF24;font-size:11px;font-weight:700;"><span class="en">CHANGE</span><span class="ko">확장</span><span class="ja">変化あり</span></span></div>
+<div class="demo-fab-row" style="grid-template-columns:1.4fr 2fr .6fr .8fr;align-items:center;"><span><span class="en">Fab E (China)</span><span class="ko">팹 E (중국)</span><span class="ja">ファブE（中国）</span></span><span style="display:block;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;"><span style="display:block;height:6px;width:32%;background:#64748B;border-radius:3px;"></span></span><span style="color:#64748B;font-variant-numeric:tabular-nums;">+1.11</span><span style="color:#64748B;font-size:11px;font-weight:700;"><span class="en">—</span><span class="ko">—</span><span class="ja">—</span></span></div>
+<div class="demo-fab-row" style="grid-template-columns:1.4fr 2fr .6fr .8fr;align-items:center;"><span><span class="en">Fab F (Japan)</span><span class="ko">팹 F (일본)</span><span class="ja">ファブF（日本）</span></span><span style="display:block;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;"><span style="display:block;height:6px;width:22%;background:#64748B;border-radius:3px;"></span></span><span style="color:#64748B;font-variant-numeric:tabular-nums;">+0.78</span><span style="color:#64748B;font-size:11px;font-weight:700;"><span class="en">—</span><span class="ko">—</span><span class="ja">—</span></span></div>
+<div class="demo-fab-row" style="grid-template-columns:1.4fr 2fr .6fr .8fr;align-items:center;"><span><span class="en">Fab G (China)</span><span class="ko">팹 G (중국)</span><span class="ja">ファブG（中国）</span></span><span style="display:block;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;"><span style="display:block;height:6px;width:18%;background:#64748B;border-radius:3px;"></span></span><span style="color:#64748B;font-variant-numeric:tabular-nums;">+0.64</span><span style="color:#64748B;font-size:11px;font-weight:700;"><span class="en">—</span><span class="ko">—</span><span class="ja">—</span></span></div>
+<div class="demo-fab-row" style="grid-template-columns:1.4fr 2fr .6fr .8fr;align-items:center;"><span><span class="en">Fab H (Taiwan)</span><span class="ko">팹 H (대만)</span><span class="ja">ファブH（台湾）</span></span><span style="display:block;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;"><span style="display:block;height:6px;width:17%;background:#64748B;border-radius:3px;"></span></span><span style="color:#64748B;font-variant-numeric:tabular-nums;">+0.61</span><span style="color:#64748B;font-size:11px;font-weight:700;"><span class="en">—</span><span class="ko">—</span><span class="ja">—</span></span></div>
+              </div>
+              <div style="margin-top:12px;padding:10px 12px;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.15);border-radius:8px;font-size:12px;color:#CBD5E1;line-height:1.6;">
+                <span class="en">🛰 Radar backscatter, built-up index and vegetation inside each fab site, compared with the same 12 months a year earlier and scaled to that fab's own history. <b>Change</b> = top 10% of past readings, <b>Large-scale</b> = top 2%. It shows that the ground is changing (land clearing, new buildings) — not who is building or why, and not how busy the fab is.</span><span class="ko">🛰 팹 부지 안의 레이더 반사·건물지수·식생을 1년 전 같은 12개월과 비교하고, 그 팹의 과거 변동 폭으로 나눠 봅니다. <b>확장</b> = 과거 기록 상위 10%, <b>급확장</b> = 상위 2%. 땅이 바뀌고 있다(부지 정리·새 건물)는 신호이며, 누가 왜 짓는지나 팹이 얼마나 바쁘게 도는지를 말하지는 않습니다.</span><span class="ja">🛰 ファブ敷地内のレーダー反射・建物指数・植生を1年前の同じ12か月と比べ、そのファブの過去の変動幅で割って見ます。<b>変化あり</b>＝過去の記録の上位10%、<b>大規模変化</b>＝上位2%。土地が変わっている（造成・新しい建物）というシグナルであり、誰が何のために建てているかや、ファブの稼働状況を示すものではありません。</span>
               </div>
             </div>
             <!-- VIEW: Data Centers -->
