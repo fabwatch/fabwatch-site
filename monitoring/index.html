@@ -4,7 +4,6 @@
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3MY2EBWPN"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Z3MY2EBWPN');</script>
-<meta name="robots" content="noindex, nofollow"><!-- 2026-11-20: 문구 검수 끝날 때까지 검색 노출 차단 -->
 <title>Monitoring Dashboard — FabWatch</title>
 <meta name="description" content="FabWatch monitors 24 semiconductor fabs and 9 AI data centers using 6 satellite channels. Site change and construction tracking from public satellite imagery, checked against before/after images, for analysts, investors, and policymakers.">
 <meta property="og:title" content="FabWatch — Satellite Intelligence for Semiconductor Fabs & AI Data Centers">
@@ -19,7 +18,7 @@
 <link rel="canonical" href="https://fabwatch.co.kr/monitoring/">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=e1c1a301">
+<link rel="stylesheet" href="/assets/site.css?v=3ef50537">
 </head>
 <body>
 
@@ -38,7 +37,7 @@
       <li><a href="/pricing/" class="hide-mobile" data-nav="pricing"><span class="en">Pricing</span><span class="ko">요금제</span><span class="ja">料金</span></a></li>
       <li><a href="/about/" class="hide-mobile" data-nav="about"><span class="en">About</span><span class="ko">회사 소개</span><span class="ja">会社概要</span></a></li>
       <li><select class="lang-toggle" onchange="setLang(this.value)" aria-label="Language"><option value="en">EN</option><option value="ko">KO</option><option value="ja">JA</option></select></li>
-      <li><a href="#" onclick="openModal();return false;" class="nav-cta"><span class="en">Get Early Access</span><span class="ko">얼리 액세스</span><span class="ja">アーリーアクセス</span></a></li>
+      <li><a href="#" onclick="openModal();return false;" class="nav-cta"><span class="en">Free Beta</span><span class="ko">무료 베타</span><span class="ja">無料ベータ</span></a></li>
       <li class="nav-burger-li"><button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="navDrawer" onclick="toggleNavMenu()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button></li>
     </ul>
   </div>
@@ -47,7 +46,7 @@
     <a href="/reports/" data-nav="reports"><span class="en">Sample Reports</span><span class="ko">샘플 리포트</span><span class="ja">サンプルレポート</span></a>
     <a href="/pricing/" data-nav="pricing"><span class="en">Pricing</span><span class="ko">요금제</span><span class="ja">料金</span></a>
     <a href="/about/" data-nav="about"><span class="en">About</span><span class="ko">회사 소개</span><span class="ja">会社概要</span></a>
-    <a href="#" onclick="toggleNavMenu(false);openModal();return false;" class="nav-drawer-cta"><span class="en">Join the Waitlist</span><span class="ko">대기 등록하기</span><span class="ja">ウェイトリストに登録</span></a>
+    <a href="#" onclick="toggleNavMenu(false);openModal();return false;" class="nav-drawer-cta"><span class="en">Join the Free Beta</span><span class="ko">무료 베타 가입</span><span class="ja">無料ベータに参加</span></a>
   </div>
 </nav>
 
@@ -285,8 +284,8 @@
       </div>
     </div>
     <p style="text-align:center; margin-top:24px; font-size:14px; color:#94A3B8;">
-      <span class="en">Preview with sample data. Fab status follows public information; light, heat and NO2 values are reference signals, not production measures. The subscriber dashboard is in preparation — <a href="#cta" style="color:var(--accent);text-decoration:none;">join the waitlist</a>.</span>
-      <span class="ko">샘플 데이터로 만든 미리보기입니다. 팹 상태는 공개 자료 기준이고, 조명·열·NO2 값은 생산 지표가 아닌 참고 신호입니다. 구독자 대시보드는 준비 중입니다 — <a href="#cta" style="color:var(--accent);text-decoration:none;">대기 등록</a></span><span class="ja">サンプルデータによるプレビューです。ファブの状態は公開情報に基づき、光・熱・NO2の値は生産指標ではなく参考シグナルです。購読者ダッシュボードは準備中です — <a href="#cta" style="color:var(--accent);text-decoration:none;">ウェイトリストに登録</a></span>
+      <span class="en">Preview with sample data. Fab status follows public information; light, heat and NO2 values are reference signals, not production measures. The subscriber dashboard is in preparation — <a href="#" onclick="openModal();return false;" style="color:var(--accent);text-decoration:none;">join the free beta</a>.</span>
+      <span class="ko">샘플 데이터로 만든 미리보기입니다. 팹 상태는 공개 자료 기준이고, 조명·열·NO2 값은 생산 지표가 아닌 참고 신호입니다. 구독자 대시보드는 준비 중입니다 — <a href="#" onclick="openModal();return false;" style="color:var(--accent);text-decoration:none;">무료 베타 가입</a></span><span class="ja">サンプルデータによるプレビューです。ファブの状態は公開情報に基づき、光・熱・NO2の値は生産指標ではなく参考シグナルです。購読者ダッシュボードは準備中です — <a href="#" onclick="openModal();return false;" style="color:var(--accent);text-decoration:none;">無料ベータに参加</a></span>
     </p>
   </div>
 </section>
@@ -751,11 +750,11 @@
       <span class="ko">보도자료보다 먼저,<br>현장의 변화를 확인하세요.</span><span class="ja">プレスリリースより先に、<br>現場の変化を確認しましょう。</span>
     </h2>
     <p class="section-desc">
-      <span class="en">Site changes at 24 semiconductor fabs and 9 AI data centers, tracked monthly from open satellite data. The monthly highlight is free for all members.</span>
-      <span class="ko">24개 반도체 팹과 9개 AI 데이터센터의 부지 변화를 공개 위성 데이터로 매월 추적합니다. 월간 하이라이트는 모든 회원에게 무료입니다.</span><span class="ja">24の半導体ファブと9つのAIデータセンターの敷地の変化を、公開衛星データで毎月追跡します。月次ハイライトは全会員に無料です。</span>
+      <span class="en">Site changes at 24 semiconductor fabs and 9 AI data centers, tracked monthly from open satellite data. Open beta: the full monthly report is free through March 2027.</span>
+      <span class="ko">24개 반도체 팹과 9개 AI 데이터센터의 부지 변화를 공개 위성 데이터로 매월 추적합니다. 오픈 베타 기간(2027년 3월까지)에는 실명 월간 리포트까지 무료입니다.</span><span class="ja">24の半導体ファブと9つのAIデータセンターの敷地の変化を、公開衛星データで毎月追跡します。オープンベータ期間（2027年3月まで）は、実名の月次レポートまで無料です。</span>
     </p>
     <div class="hero-actions">
-      <a href="#" onclick="openModal();return false;" class="btn btn-primary"><span class="en">Join the Waitlist</span><span class="ko">대기 등록하기</span><span class="ja">ウェイトリストに登録</span></a>
+      <a href="#" onclick="openModal();return false;" class="btn btn-primary"><span class="en">Join the Free Beta</span><span class="ko">무료 베타 가입</span><span class="ja">無料ベータに参加</span></a>
       <a href="#" onclick="openModal();return false;" class="btn btn-outline"><span class="en">Request Enterprise Demo</span><span class="ko">기업 도입 데모 요청</span><span class="ja">法人向けデモを依頼</span></a>
     </div>
   </div>
@@ -927,7 +926,7 @@
           <li>One account per individual; corporate accounts may have multiple authorized users</li>
         </ul>
         <h3>4. Service tiers and payment</h3>
-        <p><strong>Free:</strong> Public fab map and list, monthly anonymized highlight, and monthly newsletter. <strong>Pro ($199/month or $1,990/year):</strong> Monthly report (PDF) with named site-change ranking, before/after satellite images, monthly data file (CSV/Excel), email alerts on major site changes, and one quarterly deep-dive report, delivered by email. Founding-member pricing ($99/month for the first 12 months) applies only to waitlist members. <strong>Enterprise ($999+/month):</strong> Custom site additions, custom reports, team license, and data in your format, by quote. Prices are in USD and exclude applicable taxes. Paid subscriptions renew automatically; cancel anytime before the next billing cycle.</p>
+        <p><strong>Free:</strong> Public fab map and list, monthly anonymized highlight, and monthly newsletter. <strong>Pro ($199/month or $1,990/year):</strong> Monthly report (PDF) with named site-change ranking, before/after satellite images, monthly data file (CSV/Excel), email alerts on major site changes, and one quarterly deep-dive report, delivered by email. <strong>Open beta:</strong> until March 31, 2027, Pro's monthly report, before/after images, data file and alerts are provided free to registered beta members; the quarterly deep-dive report starts with paid plans. No payment is collected during the beta, and paid plans begin only if a member chooses to subscribe. Founding-member pricing ($99/month for the first 12 months) applies to members who joined during the beta or the earlier waitlist. <strong>Enterprise ($999+/month):</strong> Custom site additions, custom reports, team license, and data in your format, by quote. Prices are in USD and exclude applicable taxes. Paid subscriptions renew automatically; cancel anytime before the next billing cycle.</p>
         <h3>5. Data sources and accuracy</h3>
         <p>FabWatch uses publicly available satellite data from NASA VIIRS, ESA Copernicus (Sentinel-1, Sentinel-2, Sentinel-5P), and USGS Landsat. While we strive for accuracy, satellite-derived insights are estimates based on remote sensing analysis and should not be the sole basis for investment or business decisions. We do not guarantee the accuracy, completeness, or timeliness of any data or analysis.</p>
         <h3>6. Intellectual property</h3>
@@ -965,7 +964,7 @@
           <li>개인당 1개 계정; 기업 계정은 복수의 인가 사용자 가능</li>
         </ul>
         <h3>4. 요금제 및 결제</h3>
-        <p><strong>Free:</strong> 공개 팹 지도·목록, 월간 익명 하이라이트, 월간 뉴스레터. <strong>Pro ($199/월 또는 $1,990/년):</strong> 실명 부지 변화 순위를 담은 월간 리포트(PDF), 위성 전후 비교 영상, 월간 데이터 파일(CSV/엑셀), 큰 변화 현장 이메일 알림, 분기 심층 리포트 1건을 이메일로 제공합니다. 창립 회원가(첫 12개월 월 $99)는 대기 등록자에게만 적용됩니다. <strong>Enterprise ($999+/월):</strong> 맞춤 현장 추가, 맞춤 리포트, 팀 라이선스, 원하는 형식의 데이터 제공(견적 협의). 가격은 USD 기준이며 부가세 별도입니다. 유료 구독은 자동 갱신되며, 다음 결제 주기 전 언제든 해지 가능합니다.</p>
+        <p><strong>Free:</strong> 공개 팹 지도·목록, 월간 익명 하이라이트, 월간 뉴스레터. <strong>Pro ($199/월 또는 $1,990/년):</strong> 실명 부지 변화 순위를 담은 월간 리포트(PDF), 위성 전후 비교 영상, 월간 데이터 파일(CSV/엑셀), 큰 변화 현장 이메일 알림, 분기 심층 리포트 1건을 이메일로 제공합니다. <strong>오픈 베타:</strong> 2027년 3월 31일까지 Pro의 월간 리포트·전후 영상·데이터 파일·알림을 베타 가입자에게 무료로 제공하며, 분기 심층 리포트는 유료 전환 후 시작합니다. 베타 기간에는 결제를 받지 않으며, 유료 이용은 회원이 직접 구독을 선택한 경우에만 시작됩니다. 창립 회원가(첫 12개월 월 $99)는 베타 기간 가입자와 이전 대기 등록자에게 적용됩니다. <strong>Enterprise ($999+/월):</strong> 맞춤 현장 추가, 맞춤 리포트, 팀 라이선스, 원하는 형식의 데이터 제공(견적 협의). 가격은 USD 기준이며 부가세 별도입니다. 유료 구독은 자동 갱신되며, 다음 결제 주기 전 언제든 해지 가능합니다.</p>
         <h3>5. 데이터 출처 및 정확성</h3>
         <p>FabWatch는 NASA VIIRS, ESA 코페르니쿠스(Sentinel-1, Sentinel-2, Sentinel-5P), USGS 랜드샛의 공개 위성 데이터를 사용합니다. 정확성을 위해 노력하지만, 위성 기반 인사이트는 원격탐사 분석에 기반한 추정치이며, 투자 또는 사업 결정의 유일한 근거로 사용되어서는 안 됩니다. 데이터 또는 분석의 정확성, 완전성, 적시성을 보장하지 않습니다.</p>
         <h3>6. 지적재산권</h3>
@@ -1002,7 +1001,7 @@
           <li>1人につき1アカウント。法人アカウントは複数の許可ユーザーが利用可能</li>
         </ul>
         <h3>4. 料金プランと支払い</h3>
-        <p><strong>Free：</strong>公開ファブマップ・一覧、月次の匿名ハイライト、月刊ニュースレター。<strong>Pro（月額199ドルまたは年額1,990ドル）：</strong>実名の敷地変化ランキングを含む月次レポート（PDF）、衛星ビフォーアフター画像、月次データファイル（CSV／Excel）、大きな変化のメールアラート、四半期の詳細レポート1本をメールでお届けします。創設会員価格（最初の12か月は月額99ドル）は事前登録者のみに適用されます。<strong>Enterprise（月額999ドル〜）：</strong>カスタム拠点の追加、カスタムレポート、チームライセンス、ご希望の形式でのデータ提供（お見積り）。価格は米ドル建て・税別です。有料購読は自動更新され、次回の請求サイクル前であればいつでも解約できます。</p>
+        <p><strong>Free：</strong>公開ファブマップ・一覧、月次の匿名ハイライト、月刊ニュースレター。<strong>Pro（月額199ドルまたは年額1,990ドル）：</strong>実名の敷地変化ランキングを含む月次レポート（PDF）、衛星ビフォーアフター画像、月次データファイル（CSV／Excel）、大きな変化のメールアラート、四半期の詳細レポート1本をメールでお届けします。<strong>オープンベータ：</strong>2027年3月31日まで、Proの月次レポート・ビフォーアフター画像・データファイル・アラートをベータ参加者に無料で提供します。四半期の詳細レポートは有料プラン開始後に始まります。ベータ期間中は料金をいただかず、有料利用は会員ご自身が購読を選んだ場合にのみ始まります。創設会員価格（最初の12か月は月額99ドル）は、ベータ期間の参加者と以前の事前登録者に適用されます。<strong>Enterprise（月額999ドル〜）：</strong>カスタム拠点の追加、カスタムレポート、チームライセンス、ご希望の形式でのデータ提供（お見積り）。価格は米ドル建て・税別です。有料購読は自動更新され、次回の請求サイクル前であればいつでも解約できます。</p>
         <h3>5. データの出典と正確性</h3>
         <p>FabWatchは、NASA VIIRS、ESAコペルニクス（Sentinel-1、Sentinel-2、Sentinel-5P）、USGSランドサットの公開衛星データを使用しています。正確性に努めていますが、衛星ベースのインサイトはリモートセンシング分析に基づく推定値であり、投資または事業判断の唯一の根拠として使用すべきではありません。データまたは分析の正確性、完全性、適時性を保証するものではありません。</p>
         <h3>6. 知的財産権</h3>
@@ -1045,8 +1044,8 @@
         FabWatch
       </div>
       <p class="modal-subtitle">
-        <span class="en">Launching Q1 2027 — join the waitlist for early access</span>
-        <span class="ko">2027년 1분기 출시 예정 — 얼리 액세스 대기 등록</span><span class="ja">2027年第1四半期リリース予定 — アーリーアクセスのウェイトリストに登録</span>
+        <span class="en">Open beta — free through March 31, 2027</span>
+        <span class="ko">오픈 베타 — 2027년 3월 31일까지 무료</span><span class="ja">オープンベータ — 2027年3月31日まで無料</span>
       </p>
     </div>
     <div class="modal-body">
@@ -1077,22 +1076,22 @@
           <input type="text" class="form-input" id="wl-company" placeholder="">
         </div>
         <button class="form-submit" onclick="submitWaitlist(event)">
-          <span class="en">Join the Waitlist</span><span class="ko">대기 등록하기</span><span class="ja">ウェイトリストに登録</span>
+          <span class="en">Join the Free Beta</span><span class="ko">무료 베타 가입</span><span class="ja">無料ベータに参加</span>
         </button>
         <p style="text-align:center;font-size:12px;color:#94A3B8;margin-top:12px;line-height:1.6;">
-          <span class="en">We'll notify you when early access opens. No spam, unsubscribe anytime.</span>
-          <span class="ko">얼리 액세스가 시작되면 알려드립니다. 스팸 없음, 언제든 수신 거부 가능.</span><span class="ja">アーリーアクセス開始時にお知らせします。スパムは送りません。いつでも配信停止できます。</span>
+          <span class="en">During the beta you get the monthly report, before/after images, the data file and change alerts by email. After the beta, Pro is $199/month and beta members keep $99/month for the first 12 months. Unsubscribe anytime.</span>
+          <span class="ko">베타 기간에는 월간 리포트·전후 영상·데이터 파일·변화 알림을 이메일로 받습니다. 베타가 끝나면 Pro는 월 $199이고, 베타 가입자는 첫 12개월 월 $99로 이용할 수 있습니다. 언제든 수신 거부 가능.</span><span class="ja">ベータ期間中は、月次レポート・ビフォーアフター画像・データファイル・変化アラートをメールでお届けします。ベータ終了後のProは月額199ドルで、ベータ参加者は最初の12か月を月額99ドルでご利用いただけます。いつでも配信停止できます。</span>
         </p>
       </div>
       <div id="waitlist-success" style="display:none;text-align:center;padding:24px 0;">
         <div style="font-size:48px;margin-bottom:16px;">&#10003;</div>
         <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">
-          <span class="en">You're on the list!</span>
-          <span class="ko">등록이 완료되었습니다!</span><span class="ja">登録が完了しました！</span>
+          <span class="en">Welcome to the beta!</span>
+          <span class="ko">베타 가입이 완료되었습니다!</span><span class="ja">ベータへの参加が完了しました！</span>
         </h3>
         <p style="color:#94A3B8;font-size:14px;line-height:1.6;">
-          <span class="en">We'll send you an email when early access is available.<br>Thank you for your interest in FabWatch.</span>
-          <span class="ko">얼리 액세스가 시작되면 이메일로 안내드리겠습니다.<br>FabWatch에 관심 가져주셔서 감사합니다.</span><span class="ja">アーリーアクセスの準備ができ次第、メールでご案内します。<br>FabWatchにご関心をお寄せいただき、ありがとうございます。</span>
+          <span class="en">The next monthly report will arrive in your inbox.<br>Thank you for helping us shape FabWatch.</span>
+          <span class="ko">다음 월간 리포트부터 이메일로 보내 드립니다.<br>FabWatch를 함께 다듬어 주셔서 감사합니다.</span><span class="ja">次回の月次レポートからメールでお届けします。<br>FabWatchづくりにご協力いただき、ありがとうございます。</span>
         </p>
       </div>
     </div>

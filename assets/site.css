@@ -1352,3 +1352,7 @@ html, body { overflow-x: clip; }
 .channel-card:hover, .pipe-stage:hover { transform: translateY(-3px); border-color: rgba(34,211,238,.4) !important; box-shadow: 0 0 0 1px rgba(34,211,238,.2), 0 20px 44px -20px rgba(34,211,238,.45); }
 @media (hover: none) { .usecase-card:hover, .team-card:hover, .insight-card:hover, .price-card:hover, .channel-card:hover, .pipe-stage:hover { transform: none; } }
 .price-card { overflow: visible !important; }
+
+/* ── OPEN BETA BANNER (2026-12-08) ── */
+.beta-banner{max-width:860px;margin:0 auto 28px;padding:16px 20px;border:1px solid var(--accent);border-radius:12px;background:rgba(34,211,238,.06);font-size:14px;line-height:1.65;color:var(--fg-muted);text-align:center;}
+.beta-banner strong{display:block;color:var(--accent);font-size:15px;margin-bottom:4px;}

@@ -52,9 +52,9 @@ PAGES = {
  'pricing': ('Pricing — FabWatch',
       [intro(T('Pricing', '요금제', '料金'),
              T('Plans for reports and data', '리포트와 데이터 요금제', 'レポートとデータの料金'),
-             T('Start free with the monthly highlight. Pro adds the full monthly report with named sites, the data file and change alerts, delivered by email.',
-               '월간 하이라이트는 무료입니다. Pro는 실명 월간 리포트, 데이터 파일, 변화 알림을 이메일로 더합니다.',
-               '月次ハイライトは無料です。Proでは、実名の月次レポート・データファイル・変化アラートがメールで加わります。')),
+             T('Open beta through March 2027: join free and receive the full monthly report with named sites, the data file and change alerts by email.',
+               '2027년 3월까지 오픈 베타입니다. 무료로 가입하면 실명 월간 리포트, 데이터 파일, 변화 알림을 이메일로 받습니다.',
+               '2027年3月までオープンベータです。無料で参加すると、実名の月次レポート・データファイル・変化アラートをメールで受け取れます。')),
        'pricing', 'cta']),
  'about': ('About — FabWatch',
       [intro(T('About', '회사 소개', '会社概要'),
@@ -88,7 +88,7 @@ nf = (intro(T('404', '404', '404'), T('Page not found', '페이지를 찾을 수
       + '<section class="section"><div class="inner" style="display:flex;gap:12px;flex-wrap:wrap;">'
       + ''.join(f'<a class="btn {"btn-primary" if i == 0 else "btn-outline"}" href="{h}">{t}</a>' for i, (h, t) in enumerate(NF_LINKS))
       + '</div></section>')
-html = (head.replace('{TITLE}', 'Page not found — FabWatch').replace('{PATH}', '') + '</head>\n<body>\n' + nav + nf + modals + footer
+html = (head.replace('{TITLE}', 'Page not found — FabWatch').replace('{PATH}', '') + '<meta name="robots" content="noindex">\n</head>\n<body>\n' + nav + nf + modals + footer
         + f'<script src="/assets/site.js?v={ver("site.js")}"></script>\n</body>\n</html>\n')
 html = html.replace('__BANNER_IMG__', 'hero-arizona-2026-11.jpg').replace('__BANNER_TAG__', 'PHOENIX, US · SENTINEL-2')
 open(f'{R}/404.html', 'w', encoding='utf-8', newline='\n').write(html)
