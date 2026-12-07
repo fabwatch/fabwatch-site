@@ -79,3 +79,17 @@ for slug, (title, blocks) in PAGES.items():
     d = f'{R}/{slug}' if slug else R; os.makedirs(d, exist_ok=True)
     open(f'{d}/index.html', 'w', encoding='utf-8', newline='\n').write(html)
     print(f'/{slug}', len(html) // 1024, 'KB')
+
+# 404 페이지 (GitHub Pages는 루트의 404.html을 쓴다, 2026-12-08)
+NF_LINKS = [('/', T('Home', '홈', 'ホーム')), ('/monitoring/', T('Dashboard demo', '대시보드 데모', 'ダッシュボードのデモ')),
+            ('/reports/', T('Sample reports', '샘플 리포트', 'サンプルレポート')), ('/pricing/', T('Pricing', '요금제', '料金'))]
+nf = (intro(T('404', '404', '404'), T('Page not found', '페이지를 찾을 수 없습니다', 'ページが見つかりません'),
+            T('The address may have changed. Pick a destination below.', '주소가 바뀌었거나 없는 페이지입니다. 아래에서 이동하세요.', 'アドレスが変わったか、存在しないページです。下から移動してください。'))
+      + '<section class="section"><div class="inner" style="display:flex;gap:12px;flex-wrap:wrap;">'
+      + ''.join(f'<a class="btn {"btn-primary" if i == 0 else "btn-outline"}" href="{h}">{t}</a>' for i, (h, t) in enumerate(NF_LINKS))
+      + '</div></section>')
+html = (head.replace('{TITLE}', 'Page not found — FabWatch').replace('{PATH}', '') + '</head>\n<body>\n' + nav + nf + modals + footer
+        + f'<script src="/assets/site.js?v={ver("site.js")}"></script>\n</body>\n</html>\n')
+html = html.replace('__BANNER_IMG__', 'hero-arizona-2026-11.jpg').replace('__BANNER_TAG__', 'PHOENIX, US · SENTINEL-2')
+open(f'{R}/404.html', 'w', encoding='utf-8', newline='\n').write(html)
+print('/404.html')

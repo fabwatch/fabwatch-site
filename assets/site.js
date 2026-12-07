@@ -210,9 +210,9 @@ var selectedFabIdx = 0;
 var currentChannel = 0;
 var channelTimer = null;
 var CHANNELS = [
-  {key:'nl', labelEn:'Nightlight Index', labelKo:'야간조명 지수', labelJa:'夜間光指数', color:'var(--accent)', unit:'nW/cm²/sr'},
+  {key:'nl', labelEn:'Site lighting (ref.)', labelKo:'부지 조명 (참고)', labelJa:'敷地照明（参考）', color:'var(--accent)', unit:'nW/cm²/sr'},
   {key:'sarArr', labelEn:'SAR Backscatter', labelKo:'SAR 백스캐터', labelJa:'SAR 後方散乱', color:'var(--accent-warm)', unit:'dB'},
-  {key:'thermalArr', labelEn:'Thermal IR', labelKo:'열적외선 온도', labelJa:'熱赤外 温度', color:'#EF4444', unit:'°C'},
+  {key:'thermalArr', labelEn:'Thermal IR (ref.)', labelKo:'열적외선 (참고)', labelJa:'熱赤外（参考）', color:'#EF4444', unit:'°C'},
   {key:'no2Arr', labelEn:'NO₂ Emissions', labelKo:'NO₂ 배출량', labelJa:'NO₂ 排出量', color:'#A78BFA', unit:'×10⁻⁵'},
   {key:'ndviArr', labelEn:'NDVI Vegetation', labelKo:'NDVI 식생지수', labelJa:'NDVI 植生指数', color:'#4ADE80', unit:''}
 ];
@@ -268,7 +268,7 @@ function renderStats() {
   var nWatch = FABS.filter(function(f){return alertLevel(f)==='watch';}).length;
   document.getElementById('demo-stats-row').innerHTML =
     '<div class="demo-stat-card">' +
-      '<div class="demo-stat-label"><span class="en">Active Fabs</span><span class="ko">가동 중</span><span class="ja">稼働中</span></div>' +
+      '<div class="demo-stat-label"><span class="en">In production (public)</span><span class="ko">양산 중 (공개 자료)</span><span class="ja">量産中（公開情報）</span></div>' +
       '<div class="demo-stat-val">' + op + '</div>' +
       '<div class="demo-stat-delta" style="color:var(--accent-green);"><span class="en">+' + ramp + ' ramping</span><span class="ko">' + ramp + '곳 램프업</span><span class="ja">' + ramp + 'か所ランプアップ</span></div>' +
     '</div>' +
@@ -355,6 +355,8 @@ function getChannelVal(fab, chIdx) {
   return {val: Math.round(latest * 100) / 100, change: change};
 }
 
+// 표 머리: 참고 채널은 괄호만 떼고, 나머지는 첫 단어 (2026-12-08)
+function colLabel(l) { return /[(（]/.test(l) ? l.replace(/\s*[(（].*$/, '') : l.split(' ')[0]; }
 function renderFabList(country, chIdx) {
   if (chIdx === undefined) chIdx = currentChannel;
   var el = document.getElementById('demo-fab-table');
@@ -362,14 +364,14 @@ function renderFabList(country, chIdx) {
   var headerHTML = '<div class="demo-fab-header">' +
     '<span><span class="en">Fab</span><span class="ko">팹</span><span class="ja">ファブ</span></span>' +
     '<span><span class="en">Status</span><span class="ko">상태</span><span class="ja">ステータス</span></span>' +
-    '<span><span class="en">' + ch.labelEn.split(' ')[0] + '</span><span class="ko">' + ch.labelKo.split(' ')[0] + '</span><span class="ja">' + ch.labelJa.split(' ')[0] + '</span></span>' +
+    '<span><span class="en">' + colLabel(ch.labelEn) + '</span><span class="ko">' + colLabel(ch.labelKo) + '</span><span class="ja">' + colLabel(ch.labelJa) + '</span></span>' +
     '<span><span class="en">MoM</span><span class="ko">전월비</span><span class="ja">前月比</span></span>' +
   '</div>';
   var fabs = country === 'all' ? FABS : FABS.filter(function(f){return f.country===country;});
   var html = headerHTML;
   fabs.forEach(function(fab) {
     var statusColor, statusEn, statusKo, statusJa;
-    if (fab.status === 'operating') { statusColor='var(--accent-green)'; statusEn='Operating'; statusKo='가동 중'; statusJa='稼働中'; }
+    if (fab.status === 'operating') { statusColor='var(--accent-green)'; statusEn='In production'; statusKo='양산 중'; statusJa='量産中'; }
     else if (fab.status === 'construction') { statusColor='var(--accent-warm)'; statusEn='Building'; statusKo='건설 중'; statusJa='建設中'; }
     else { statusColor='var(--accent)'; statusEn='Ramping'; statusKo='램프업'; statusJa='ランプアップ'; }
     var cv = getChannelVal(fab, chIdx);
