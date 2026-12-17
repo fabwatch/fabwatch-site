@@ -73,7 +73,7 @@ for slug, (title, blocks) in PAGES.items():
     path = f'/{slug}/' if slug else ''
     body = ''.join(b if b.lstrip().startswith('<') else part(b) for b in blocks)
     html = (head.replace('{TITLE}', title).replace('{PATH}', path) + '</head>\n<body>\n' + nav + body + modals + footer
-            + f'<script src="/assets/site.js?v={ver("site.js")}"></script>\n</body>\n</html>\n')
+            + f'<script src="/assets/auth.js?v={ver("auth.js")}"></script>\n<script src="/assets/site.js?v={ver("site.js")}"></script>\n</body>\n</html>\n')
     img, tag = BANNERS.get(slug, ('hero-arizona-2026-11.jpg', 'SENTINEL-2'))
     html = html.replace('__BANNER_IMG__', img).replace('__BANNER_TAG__', tag)
     d = f'{R}/{slug}' if slug else R; os.makedirs(d, exist_ok=True)
@@ -89,7 +89,7 @@ nf = (intro(T('404', '404', '404'), T('Page not found', '페이지를 찾을 수
       + ''.join(f'<a class="btn {"btn-primary" if i == 0 else "btn-outline"}" href="{h}">{t}</a>' for i, (h, t) in enumerate(NF_LINKS))
       + '</div></section>')
 html = (head.replace('{TITLE}', 'Page not found — FabWatch').replace('{PATH}', '') + '<meta name="robots" content="noindex">\n</head>\n<body>\n' + nav + nf + modals + footer
-        + f'<script src="/assets/site.js?v={ver("site.js")}"></script>\n</body>\n</html>\n')
+        + f'<script src="/assets/auth.js?v={ver("auth.js")}"></script>\n<script src="/assets/site.js?v={ver("site.js")}"></script>\n</body>\n</html>\n')
 html = html.replace('__BANNER_IMG__', 'hero-arizona-2026-11.jpg').replace('__BANNER_TAG__', 'PHOENIX, US · SENTINEL-2')
 open(f'{R}/404.html', 'w', encoding='utf-8', newline='\n').write(html)
 print('/404.html')

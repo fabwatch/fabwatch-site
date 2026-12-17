@@ -26,6 +26,7 @@ function setLang(lang) {
   document.documentElement.lang = lang;
   var sel = document.querySelector('.lang-toggle');
   if (sel) sel.value = lang;
+  Auth.relang();
 }
 function toggleLang() {
   var order = ['en', 'ko', 'ja'];
@@ -33,58 +34,46 @@ function toggleLang() {
 }
 setLang(getLang());
 
-// Waitlist modal
+// ── 회원 가입·로그인 (창과 동작은 assets/auth.js) ──
 function openModal() {
-  track('waitlist_open', {});
-  document.getElementById('waitlist-form').style.display = '';
-  document.getElementById('waitlist-success').style.display = 'none';
-  document.getElementById('loginModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeModal() {
-  document.getElementById('loginModal').classList.remove('open');
-  document.body.style.overflow = '';
+  if (!Auth.user()) track('waitlist_open', {});
+  Auth.open();
 }
 var WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbwQedyRMu-3L6hMMCZF2pfdlQxqGkHwvk7kiREP1zBTs5Xwxp_q6xO0Q8vMIvNZebeY/exec';
-function submitWaitlist(e) {
-  e.preventDefault();
-  var name = document.getElementById('wl-name').value.trim();
-  var email = document.getElementById('wl-email').value.trim();
-  var role = document.getElementById('wl-role').value;
-  var company = document.getElementById('wl-company').value.trim();
-  if (!name || !email) {
-    alert(({ko:'이름과 이메일을 입력해주세요.', ja:'お名前とメールアドレスを入力してください。'})[getLang()] || 'Please enter your name and email.');
-    return;
-  }
-  var btn = document.querySelector('#waitlist-form .form-submit');
-  btn.disabled = true;
-  btn.style.opacity = '0.6';
-  btn.innerHTML = ({ko:'등록 중...', ja:'登録中...'})[getLang()] || 'Submitting...';
-  if (WAITLIST_URL.indexOf('%%') === -1) {
-    fetch(WAITLIST_URL, {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, email: email, role: role, company: company })
-    }).then(function() {
-      showWaitlistSuccess();
-    }).catch(function() {
-      showWaitlistSuccess();
-    });
-  } else {
-    setTimeout(showWaitlistSuccess, 600);
-  }
+var GOOGLE_CLIENT_ID = '108336093756-0hh798ug7rpvaqpfhls3qbu4ggv3ktpt.apps.googleusercontent.com';   // 구글 클라우드 웹 클라이언트 ID. Apps Script 설정과 같은 값. 비어 있으면 이메일 인증코드만 보인다
+function updateNavUser(u) {
+  document.querySelectorAll('.nav-login').forEach(function(a) { a.style.display = u ? 'none' : ''; });
+  document.querySelectorAll('.nav-member').forEach(function(a) { a.style.display = u ? '' : 'none'; });
+  document.querySelectorAll('.nav-member-name').forEach(function(s) { s.textContent = u ? u.name : ''; });
 }
 /* GA4 이벤트 (태그가 없거나 막혀도 사이트 동작에는 영향 없음) */
 function track(name, params) {
   try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
 }
-function showWaitlistSuccess() {
-  track('generate_lead', { form: 'waitlist', role: (document.getElementById('wl-role') || {}).value || '' });
-  document.getElementById('waitlist-form').style.display = 'none';
-  document.getElementById('waitlist-success').style.display = '';
-}
-document.getElementById('loginModal').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
+Auth.init({
+  api: WAITLIST_URL, clientId: GOOGLE_CLIENT_ID, key: 'fw_session',
+  lang: function() { return document.documentElement.getAttribute('data-lang') || 'en'; },
+  desc: {
+    en: 'Open beta, free through March 31, 2027. Members get the monthly report, before/after images, the data file and change alerts by email.',
+    ko: '오픈 베타로 2027년 3월 31일까지 무료입니다. 회원은 월간 리포트·전후 영상·데이터 파일·변화 알림을 이메일로 받습니다.',
+    ja: 'オープンベータ期間中（2027年3月31日まで）は無料です。会員には月次レポート・前後画像・データファイル・変化アラートをメールでお届けします。' },
+  fields: [
+    { id: 'role', label: { en: 'Role (optional)', ko: '직종 (선택)', ja: '職種（任意）' }, options: [
+      ['', { en: 'Not specified', ko: '선택 안 함', ja: '選択しない' }], ['analyst', { en: 'Analyst', ko: '애널리스트', ja: 'アナリスト' }], ['investor', { en: 'Investor', ko: '투자자', ja: '投資家' }],
+      ['researcher', { en: 'Researcher', ko: '연구원', ja: '研究者' }], ['journalist', { en: 'Journalist', ko: '기자', ja: '記者' }], ['corporate', { en: 'Corporate', ko: '기업 담당자', ja: '企業担当者' }],
+      ['government', { en: 'Government', ko: '정부·공공', ja: '政府・公共' }], ['other', { en: 'Other', ko: '기타', ja: 'その他' }]] },
+    { id: 'company', label: { en: 'Company (optional)', ko: '소속 (선택)', ja: '所属（任意）' }, auto: 'organization' }
+  ],
+  consent: {
+    en: 'We collect your name and email (required), and role and company (optional), to run your account and send the beta reports and alerts. We keep them until you delete your account. You may decline, but you cannot join the beta without this. <a href="#" onclick="openLegal(\'privacyModal\');return false;">Privacy policy</a> · <a href="#" onclick="openLegal(\'termsModal\');return false;">Terms</a>',
+    ko: '수집 항목: 이름·이메일(필수), 직종·소속(선택) · 목적: 회원 확인과 베타 리포트·알림 발송 · 보유: 탈퇴할 때까지 · 동의하지 않을 수 있으나 이 경우 베타에 가입할 수 없습니다. <a href="#" onclick="openLegal(\'privacyModal\');return false;">개인정보처리방침</a> · <a href="#" onclick="openLegal(\'termsModal\');return false;">이용약관</a>',
+    ja: '収集項目：お名前・メールアドレス（必須）、職種・所属（任意）。目的：会員確認およびベータ版レポート・アラートの送信。保有期間：退会まで。同意しないこともできますが、その場合ベータには参加できません。<a href="#" onclick="openLegal(\'privacyModal\');return false;">プライバシーポリシー</a> · <a href="#" onclick="openLegal(\'termsModal\');return false;">利用規約</a>' },
+  memberNote: {
+    en: 'You are in the free beta. Monthly reports and alerts are sent to this email address.',
+    ko: '무료 베타 회원입니다. 월간 리포트와 알림은 이 이메일로 보내 드립니다.',
+    ja: '無料ベータの会員です。月次レポートとアラートはこのメールアドレスにお送りします。' },
+  onChange: updateNavUser, track: track,
+  onSignup: function(u) { track('generate_lead', { form: 'waitlist', role: u.role || '' }); }
 });
 
 function openLegal(id) {
@@ -101,6 +90,14 @@ document.getElementById('privacyModal').addEventListener('click', function(e) {
 document.getElementById('termsModal').addEventListener('click', function(e) {
   if (e.target === this) closeLegal('termsModal');
 });
+
+// /#privacy, /#terms 주소로 바로 열기 (구글 로그인 화면이 이 주소로 안내한다)
+function openLegalFromHash() {
+  var id = { '#privacy': 'privacyModal', '#terms': 'termsModal' }[location.hash];
+  if (id) openLegal(id);
+}
+openLegalFromHash();
+window.addEventListener('hashchange', openLegalFromHash);
 
 // Pricing member tabs
 function switchMember(type) {
@@ -144,25 +141,13 @@ function handleNewsletter() {
   var btn = document.querySelector('.nl-btn');
   btn.disabled = true;
   btn.style.opacity = '0.6';
-  if (WAITLIST_URL.indexOf('%%') === -1) {
-    fetch(WAITLIST_URL, {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'newsletter', email: email })
-    }).then(function() {
-      track('newsletter_signup', {}); document.getElementById('nl-success').classList.add('show');
-      document.getElementById('nl-email').value = '';
-      btn.disabled = false; btn.style.opacity = '';
-    }).catch(function() {
-      track('newsletter_signup', {}); document.getElementById('nl-success').classList.add('show');
-      document.getElementById('nl-email').value = '';
-      btn.disabled = false; btn.style.opacity = '';
-    });
-  } else {
-    track('newsletter_signup', {}); document.getElementById('nl-success').classList.add('show');
+  Auth.post({ type: 'newsletter', email: email }).then(function() {
+    track('newsletter_signup', {});
+    document.getElementById('nl-success').classList.add('show');
     document.getElementById('nl-email').value = '';
-    btn.disabled = false; btn.style.opacity = '';
-  }
+  }).catch(function() {
+    alert(({ko:'구독 신청을 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', ja:'登録できませんでした。しばらくしてからもう一度お試しください。'})[getLang()] || 'Your subscription could not be saved. Please try again shortly.');
+  }).then(function() { btn.disabled = false; btn.style.opacity = ''; });
 }
 
 // Scroll reveal animation
