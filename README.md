@@ -1,39 +1,47 @@
 # FabWatch — Satellite Intelligence for Semiconductor Fabs & AI Data Centers
 
-FabWatch monitors **24 semiconductor fabs** and **9 AI data centers** across **7 countries** using **6 satellite channels** to track utilization, construction progress, and supply chain risks in near real-time.
+FabWatch tracks site change at **24 semiconductor fabs** and **9 AI data centers** using public satellite imagery. It shows land clearing, new buildings and expansion, and checks every large change against before/after images.
 
 **Website:** [https://fabwatch.co.kr](https://fabwatch.co.kr)
 
-## What This Is
+## What This Repository Is
 
-An interactive dashboard for the FabWatch satellite monitoring platform. The dashboard visualizes multi-channel satellite signals (nightlight, SAR, thermal IR, NO2, NDVI, optical) collected via Google Earth Engine.
+The source of the FabWatch website: a home page plus Monitoring, Reports, Pricing and About pages, in English, Korean and Japanese. The monitoring page includes a public demo built on sample data.
 
-## Satellite Channels
+## What FabWatch Measures
 
-| Channel | Source | What It Measures |
+FabWatch publishes a monthly **site change index** for each fab. It is built from radar, a built-up index and vegetation inside the fab boundary, compared with the same months a year earlier.
+
+FabWatch does not report production volume or utilization. Night light, heat and NO2 are shown as reference signals only; they have not been validated as production indicators.
+
+## Satellite Sources
+
+| Source | Provider | Used for |
 |---|---|---|
-| VIIRS Nightlight | Suomi NPP | Fab utilization via light output |
-| Sentinel-1 SAR | ESA Copernicus | Construction activity / structural changes |
-| Landsat Thermal IR | NASA/USGS | Heat emissions from active fabs |
-| Sentinel-5P NO2 | ESA Copernicus | Industrial activity indicator |
-| Sentinel-2 NDVI | ESA Copernicus | Land use change / greenfield conversion |
-| Sentinel-2 Optical | ESA Copernicus | Visual confirmation |
+| Sentinel-1 SAR | ESA Copernicus | New structures and construction |
+| Sentinel-2 optical | ESA Copernicus | Built-up and vegetation change, before/after images |
+| Landsat thermal infrared | NASA / USGS | Reference signal |
+| VIIRS night light | NASA | Reference signal |
+| Sentinel-5P NO2 | ESA Copernicus | Regional reference signal |
 
 ## Coverage
 
-- **Countries:** South Korea, Taiwan, China, USA, Japan, EU, Singapore
-- **Companies:** TSMC, Intel, SK hynix, Samsung, Micron, SMIC, YMTC, CXMT, Infineon, GlobalFoundries, STMicro, UMC
-- **AI Data Centers:** Meta, OpenAI/SoftBank, Microsoft, Google, xAI, Amazon, CoreWeave
+- **Regions:** South Korea, Taiwan, China, USA, Japan, EU, Singapore
+- **AI data centers:** 9 sites in the USA
 
-## Tech Stack
+## Building the Site
 
-- Single-page static HTML (no framework, no build step)
-- Google Earth Engine satellite data pipeline
-- Bilingual: English / Korean toggle
+Page text lives in `_src/parts/*.html`, styles in `assets/site.css`, behavior in `assets/site.js`.
+
+```
+python -I _src/build.py
+```
+
+This writes `index.html` and the `monitoring/`, `reports/`, `pricing/` and `about/` pages. The site is static and is served by GitHub Pages.
 
 ## License
 
-All rights reserved. This repository is shared for review and feedback purposes.
+All rights reserved.
 
 ---
-*DS Planet Inc.*
+*Operated by ATS Inc. · contact@fabwatch.co.kr*
