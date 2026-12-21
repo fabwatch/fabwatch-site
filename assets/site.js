@@ -59,7 +59,7 @@ Auth.init({
     ja: 'オープンベータ期間中（2027年3月31日まで）は無料です。会員には月次レポート・前後画像・データファイル・変化アラートをメールでお届けします。' },
   fields: [
     { id: 'role', label: { en: 'Role (optional)', ko: '직종 (선택)', ja: '職種（任意）' }, options: [
-      ['', { en: 'Not specified', ko: '선택 안 함', ja: '選択しない' }], ['analyst', { en: 'Analyst', ko: '애널리스트', ja: 'アナリスト' }], ['investor', { en: 'Investor', ko: '투자자', ja: '投資家' }],
+      ['', { en: 'Not specified', ko: '선택 안 함', ja: '選択しない' }], ['analyst', { en: 'Analyst', ko: '애널리스트', ja: 'アナリスト' }],
       ['researcher', { en: 'Researcher', ko: '연구원', ja: '研究者' }], ['journalist', { en: 'Journalist', ko: '기자', ja: '記者' }], ['corporate', { en: 'Corporate', ko: '기업 담당자', ja: '企業担当者' }],
       ['government', { en: 'Government', ko: '정부·공공', ja: '政府・公共' }], ['other', { en: 'Other', ko: '기타', ja: 'その他' }]] },
     { id: 'company', label: { en: 'Company (optional)', ko: '소속 (선택)', ja: '所属（任意）' }, auto: 'organization' }
