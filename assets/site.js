@@ -54,9 +54,9 @@ Auth.init({
   api: WAITLIST_URL, clientId: GOOGLE_CLIENT_ID, key: 'fw_session',
   lang: function() { return document.documentElement.getAttribute('data-lang') || 'en'; },
   desc: {
-    en: 'Open beta, free through March 31, 2027. Members get the monthly report, before/after images, the data file and change alerts by email.',
-    ko: '오픈 베타로 2027년 3월 31일까지 무료입니다. 회원은 월간 리포트·전후 영상·데이터 파일·변화 알림을 이메일로 받습니다.',
-    ja: 'オープンベータ期間中（2027年3月31日まで）は無料です。会員には月次レポート・前後画像・データファイル・変化アラートをメールでお届けします。' },
+    en: 'Free through March 31, 2027. Members get the monthly report, before/after images, the data file and change alerts by email.',
+    ko: '출시 기념으로 2027년 3월 31일까지 무료입니다. 회원은 월간 리포트·전후 영상·데이터 파일·변화 알림을 이메일로 받습니다.',
+    ja: 'リリース記念として2027年3月31日まで無料です。会員には月次レポート・前後画像・データファイル・変化アラートをメールでお届けします。' },
   fields: [
     { id: 'role', label: { en: 'Role (optional)', ko: '직종 (선택)', ja: '職種（任意）' }, options: [
       ['', { en: 'Not specified', ko: '선택 안 함', ja: '選択しない' }], ['analyst', { en: 'Analyst', ko: '애널리스트', ja: 'アナリスト' }],
@@ -65,13 +65,13 @@ Auth.init({
     { id: 'company', label: { en: 'Company (optional)', ko: '소속 (선택)', ja: '所属（任意）' }, auto: 'organization' }
   ],
   consent: {
-    en: 'We collect your name and email (required), and role and company (optional), to run your account and send the beta reports and alerts. We keep them until you delete your account. You may decline, but you cannot join the beta without this. <a href="#" onclick="openLegal(\'privacyModal\');return false;">Privacy policy</a> · <a href="#" onclick="openLegal(\'termsModal\');return false;">Terms</a>',
-    ko: '수집 항목: 이름·이메일(필수), 직종·소속(선택) · 목적: 회원 확인과 베타 리포트·알림 발송 · 보유: 탈퇴할 때까지 · 동의하지 않을 수 있으나 이 경우 베타에 가입할 수 없습니다. <a href="#" onclick="openLegal(\'privacyModal\');return false;">개인정보처리방침</a> · <a href="#" onclick="openLegal(\'termsModal\');return false;">이용약관</a>',
-    ja: '収集項目：お名前・メールアドレス（必須）、職種・所属（任意）。目的：会員確認およびベータ版レポート・アラートの送信。保有期間：退会まで。同意しないこともできますが、その場合ベータには参加できません。<a href="#" onclick="openLegal(\'privacyModal\');return false;">プライバシーポリシー</a> · <a href="#" onclick="openLegal(\'termsModal\');return false;">利用規約</a>' },
+    en: 'We collect your name and email (required), and role and company (optional), to run your account and send the reports and alerts. We keep them until you delete your account. You may decline, but you cannot join without this. <a href="#" onclick="openLegal(\'privacyModal\');return false;">Privacy policy</a> · <a href="#" onclick="openLegal(\'termsModal\');return false;">Terms</a>',
+    ko: '수집 항목: 이름·이메일(필수), 직종·소속(선택) · 목적: 회원 확인과 리포트·알림 발송 · 보유: 탈퇴할 때까지 · 동의하지 않을 수 있으나 이 경우 가입할 수 없습니다. <a href="#" onclick="openLegal(\'privacyModal\');return false;">개인정보처리방침</a> · <a href="#" onclick="openLegal(\'termsModal\');return false;">이용약관</a>',
+    ja: '収集項目：お名前・メールアドレス（必須）、職種・所属（任意）。目的：会員確認およびレポート・アラートの送信。保有期間：退会まで。同意しないこともできますが、その場合は登録できません。<a href="#" onclick="openLegal(\'privacyModal\');return false;">プライバシーポリシー</a> · <a href="#" onclick="openLegal(\'termsModal\');return false;">利用規約</a>' },
   memberNote: {
-    en: 'You are in the free beta. Monthly reports and alerts are sent to this email address.',
-    ko: '무료 베타 회원입니다. 월간 리포트와 알림은 이 이메일로 보내 드립니다.',
-    ja: '無料ベータの会員です。月次レポートとアラートはこのメールアドレスにお送りします。' },
+    en: 'Your membership is free through March 31, 2027. Monthly reports and alerts are sent to this email address.',
+    ko: '2027년 3월 31일까지 무료 회원입니다. 월간 리포트와 알림은 이 이메일로 보내 드립니다.',
+    ja: '2027年3月31日まで無料の会員です。月次レポートとアラートはこのメールアドレスにお送りします。' },
   onChange: updateNavUser, track: track,
   onSignup: function(u) { track('generate_lead', { form: 'waitlist', role: u.role || '' }); }
 });
