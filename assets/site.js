@@ -90,10 +90,13 @@ document.getElementById('privacyModal').addEventListener('click', function(e) {
 document.getElementById('termsModal').addEventListener('click', function(e) {
   if (e.target === this) closeLegal('termsModal');
 });
+document.getElementById('refundModal').addEventListener('click', function(e) {
+  if (e.target === this) closeLegal('refundModal');
+});
 
 // /#privacy, /#terms 주소로 바로 열기 (구글 로그인 화면이 이 주소로 안내한다)
 function openLegalFromHash() {
-  var id = { '#privacy': 'privacyModal', '#terms': 'termsModal' }[location.hash];
+  var id = { '#privacy': 'privacyModal', '#terms': 'termsModal', '#refund': 'refundModal' }[location.hash];
   if (id) openLegal(id);
 }
 openLegalFromHash();

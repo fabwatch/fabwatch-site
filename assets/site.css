@@ -1390,6 +1390,12 @@ select.au-input option { background:var(--au-bg); color:var(--au-fg); }
 .legal-modal { z-index: 10000; }
 .nav-member-name { display:inline-block; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; }
 
+/* 약관·처리방침·환불정책 독립 주소 페이지 (2026-12-24) — 팝업보다 글자를 키운다 */
+.legal-page { max-width: 760px; }
+.legal-page h3 { font-size: 18px; margin-top: 32px; }
+.legal-page p, .legal-page li { font-size: 15px; }
+.legal-page .effective { font-size: 13px; }
+
 /* 현장 노트 (2026-12-24) */
 .sitenote { max-width: 820px; }
 .sitenote h3 { font-size: 20px; font-weight: 700; color: var(--fg); margin: 36px 0 10px; }

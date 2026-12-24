@@ -76,6 +76,30 @@ PAGES['sites/micron-singapore'] = ('Micron Singapore site change, seen by satell
        'site-micron-singapore', 'cta'])
 
 head, nav, modals, footer = part('head'), part('nav'), part('modals'), part('footer')
+
+# 약관·처리방침·환불정책의 게시일과 시행일 (2026-12-24). 약관 12조·처리방침 11조에 따라 게시 후 7일 뒤에 시행한다.
+# 푸시하는 날에 맞춰 이 두 줄만 고친다. modals.html의 __POSTED_*__ / __EFFECTIVE_*__ 자리에 들어간다.
+LEGAL_POSTED, LEGAL_EFFECTIVE = (2026, 12, 28), (2027, 1, 4)
+_MON = 'January February March April May June July August September October November December'.split()
+for key, (y, mo, d) in (('POSTED', LEGAL_POSTED), ('EFFECTIVE', LEGAL_EFFECTIVE)):
+    modals = (modals.replace(f'__{key}_EN__', f'{_MON[mo - 1]} {d}, {y}')
+                    .replace(f'__{key}_KO__', f'{y}년 {mo}월 {d}일')
+                    .replace(f'__{key}_JA__', f'{y}年{mo}月{d}日'))
+
+def legal(key):
+    """modals.html의 <!--LEGAL:key--> 구간을 독립 주소 페이지 본문으로 꺼낸다 (문구는 팝업과 한 벌)."""
+    a, b = f'<!--LEGAL:{key}-->', f'<!--/LEGAL:{key}-->'
+    return ('<section class="section"><div class="inner"><div class="legal-content legal-page">'
+            + modals[modals.index(a) + len(a):modals.index(b)] + '</div></div></section>')
+
+_LEGAL_DESC = T('Operated by ATS Inc. The same text opens from the footer of every page.',
+                '운영: 주식회사 에이티에스(ATS). 모든 페이지 아래쪽 링크에서도 같은 내용을 볼 수 있습니다.',
+                '運営：株式会社エイティーエス（ATS）。すべてのページ下部のリンクからも同じ内容をご覧いただけます。')
+for slug, en, ko, ja in (('terms', 'Terms of Service', '이용약관', '利用規約'),
+                         ('privacy', 'Privacy Policy', '개인정보처리방침', 'プライバシーポリシー'),
+                         ('refund', 'Refund Policy', '환불정책', '返金ポリシー')):
+    PAGES[slug] = (f'{en} — FabWatch',
+                   [intro(T('Legal', '법적 고지', '法的情報'), T(en, ko, ja), _LEGAL_DESC), legal(slug)])
 # 캐시 무효화: CSS·JS 내용이 바뀌면 주소 뒤 ?v= 값이 바뀌어 방문자 브라우저가 새 파일을 받는다
 def ver(f): return hashlib.md5(open(f'{R}/assets/{f}', 'rb').read()).hexdigest()[:8]
 head = head.replace('/assets/site.css"', f'/assets/site.css?v={ver("site.css")}"')
