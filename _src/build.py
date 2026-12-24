@@ -15,6 +15,7 @@ BANNERS = {
  'reports':    ('hefei-2026-10.jpg',           'HEFEI, CN · SENTINEL-2 · 2026-10-12'),
  'pricing':    ('hwaseong-2026-06.jpg',        'HWASEONG, KR · SENTINEL-2 · 2026-06-15'),
  'about':      ('hero-arizona-2026-11.jpg',    'PHOENIX, US · SENTINEL-2 · 2026-11-07'),
+ 'sites/micron-singapore': ('singapore-woodlands-wide-2026-11.jpg', 'WOODLANDS, SG · SENTINEL-2 · 2025-12–2026-11 COMPOSITE'),
 }
 
 def intro(label, title, desc):
@@ -64,6 +65,15 @@ PAGES = {
                '今の半導体情報が見落とす部分、衛星がその隙間を埋める場所、活用する人々、そしてFabWatchをつくるチームをご紹介します。')),
        'problem', 'where', 'compare', 'usecases', 'team', 'cta']),
 }
+
+# 현장 노트 (2026-12-24) — 팹 한 곳의 위성 전후 영상과 공개 자료 맥락. 새 현장은 BANNERS·여기·insights.html의 목록·sitemap.xml에 더한다.
+PAGES['sites/micron-singapore'] = ('Micron Singapore site change, seen by satellite — FabWatch',
+      [intro(T('Site note', '현장 노트', '拠点ノート'),
+             T('Micron Singapore', '마이크론 싱가포르', 'マイクロン・シンガポール'),
+             T('What changed on the ground at Micron\'s Woodlands complex between 2024 and November 2026, and how it lines up with public announcements.',
+               '2024년부터 2026년 11월 사이 마이크론 우드랜즈 단지에서 땅 위에 무엇이 달라졌는지, 공개 발표와 어떻게 맞는지 정리했습니다.',
+               '2024年から2026年11月までに、マイクロンのウッドランズ拠点で地上の何が変わったのか、公開発表とどう対応するのかをまとめました。')),
+       'site-micron-singapore', 'cta'])
 
 head, nav, modals, footer = part('head'), part('nav'), part('modals'), part('footer')
 # 캐시 무효화: CSS·JS 내용이 바뀌면 주소 뒤 ?v= 값이 바뀌어 방문자 브라우저가 새 파일을 받는다
