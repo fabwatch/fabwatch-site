@@ -1,6 +1,6 @@
 # FabWatch — Satellite Intelligence for Semiconductor Fabs & AI Data Centers
 
-FabWatch tracks site change at **24 semiconductor fabs** and **9 AI data centers** using public satellite imagery. It shows land clearing, new buildings and expansion, and checks every large change against before/after images.
+FabWatch tracks site change at **24 semiconductor fabs** and **7 AI data centers** using public satellite imagery. It shows land clearing, new buildings and expansion, and checks every large change against before/after images.
 
 **Website:** [https://fabwatch.co.kr](https://fabwatch.co.kr)
 
